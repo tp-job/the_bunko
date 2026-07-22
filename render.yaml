@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: the-bunko
+    env: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: false
+    routes:
+      # BrowserRouter routes (e.g. /library/foo) must resolve to index.html
+      # client-side, or a hard refresh / direct link returns a 404.
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable

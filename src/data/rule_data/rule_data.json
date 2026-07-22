@@ -1,0 +1,272 @@
+[
+  {
+    "slug": "code",
+    "title": "Code Rules",
+    "navLabel": "Code Rule",
+    "tagline": "Consistency over cleverness",
+    "description": "How we write, name, and structure code inside The Bunko. These rules keep the codebase readable by anyone on the team — human or agent — on the first pass.",
+    "icon": "Code2",
+    "accent": "primary",
+    "sections": [
+      {
+        "id": "structure",
+        "title": "Structure",
+        "summary": "Where code lives and how modules relate to each other.",
+        "rules": [
+          {
+            "id": "code-colocate",
+            "title": "Colocate by feature, not by file type",
+            "severity": "required",
+            "description": "A feature owns its page, components, data and types. Only genuinely shared primitives belong in components/ui."
+          },
+          {
+            "id": "code-one-export",
+            "title": "One default export per component file",
+            "severity": "required",
+            "description": "The file name matches the component name. Named exports are reserved for types, hooks and helpers that ship alongside it."
+          },
+          {
+            "id": "code-data-driven",
+            "title": "Keep content out of JSX",
+            "severity": "recommended",
+            "description": "Copy, lists and configuration live in src/data as typed JSON. Pages render data; they do not embed it.",
+            "example": {
+              "label": "Preferred",
+              "code": "export const ruleSets: RuleSet[] = ruleData as RuleSet[]\n\n// Page stays declarative\n{ruleSet.sections.map((section) => <Section key={section.id} {...section} />)}"
+            }
+          }
+        ]
+      },
+      {
+        "id": "typescript",
+        "title": "TypeScript",
+        "summary": "Types are documentation that cannot go stale.",
+        "rules": [
+          {
+            "id": "code-no-any",
+            "title": "No implicit or explicit any",
+            "severity": "avoid",
+            "description": "If a type is genuinely unknown, use unknown and narrow it. any silently disables every guarantee downstream."
+          },
+          {
+            "id": "code-type-imports",
+            "title": "Use import type for type-only imports",
+            "severity": "required",
+            "description": "Keeps the emitted bundle free of imports that exist purely for the type checker.",
+            "example": {
+              "label": "Preferred",
+              "code": "import type { FC } from 'react'\nimport type { RuleSet } from '../types/rule'"
+            }
+          },
+          {
+            "id": "code-union-strings",
+            "title": "Model variants as unions, not free strings",
+            "severity": "recommended",
+            "description": "A severity is 'required' | 'recommended' | 'avoid'. The compiler then catches every unhandled case."
+          }
+        ]
+      },
+      {
+        "id": "react",
+        "title": "React & rendering",
+        "summary": "Predictable components, no surprise re-renders.",
+        "rules": [
+          {
+            "id": "code-stable-keys",
+            "title": "Keys come from data identity, never the array index",
+            "severity": "required",
+            "description": "Index keys corrupt local state whenever a list is filtered, sorted, or reordered."
+          },
+          {
+            "id": "code-effects",
+            "title": "useEffect is for synchronising with the outside world",
+            "severity": "required",
+            "description": "Anything derivable from props or state should be computed during render, not stored in an effect."
+          },
+          {
+            "id": "code-semantic-html",
+            "title": "Reach for the semantic element first",
+            "severity": "required",
+            "description": "nav, button, and h1–h3 give keyboard and screen-reader behaviour for free. A div with onClick gives nothing."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "git",
+    "title": "Git Rules",
+    "navLabel": "Git Rule",
+    "tagline": "A history you can read is a history you can revert",
+    "description": "Branching, commits and review conventions. The goal is a linear, bisectable history where every commit explains itself.",
+    "icon": "GitBranch",
+    "accent": "secondary",
+    "sections": [
+      {
+        "id": "branching",
+        "title": "Branching",
+        "summary": "Short-lived branches off main.",
+        "rules": [
+          {
+            "id": "git-never-main",
+            "title": "Never commit directly to main",
+            "severity": "required",
+            "description": "main is protected and always deployable. All work arrives through a reviewed pull request."
+          },
+          {
+            "id": "git-branch-naming",
+            "title": "Name branches type/short-description",
+            "severity": "required",
+            "description": "Use feat/, fix/, chore/, docs/ or refactor/ followed by kebab-case scope.",
+            "example": {
+              "label": "Preferred",
+              "code": "feat/rules-menu-page\nfix/sidebar-active-state\nchore/bump-vite"
+            }
+          },
+          {
+            "id": "git-short-lived",
+            "title": "Merge within a few days",
+            "severity": "recommended",
+            "description": "Long-lived branches accumulate conflicts. Split large work into shippable slices behind a flag."
+          }
+        ]
+      },
+      {
+        "id": "commits",
+        "title": "Commits",
+        "summary": "One logical change per commit.",
+        "rules": [
+          {
+            "id": "git-conventional",
+            "title": "Write Conventional Commit subjects",
+            "severity": "required",
+            "description": "type(scope): imperative summary, no trailing period, under 72 characters.",
+            "example": {
+              "label": "Preferred",
+              "code": "feat(rules): add rules menu and sub-pages\n\nAdds /rules index plus code, git and security\nsub-pages driven by a typed data module."
+            }
+          },
+          {
+            "id": "git-atomic",
+            "title": "Keep commits atomic",
+            "severity": "required",
+            "description": "A commit should build and pass tests on its own so that bisect and revert stay useful."
+          },
+          {
+            "id": "git-no-force-push",
+            "title": "Never force-push a shared branch",
+            "severity": "avoid",
+            "description": "Rewriting published history destroys teammates' work. Rebase only branches nobody else has pulled."
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "title": "Review",
+        "summary": "Small pull requests get real review.",
+        "rules": [
+          {
+            "id": "git-pr-size",
+            "title": "Aim for under 400 changed lines",
+            "severity": "recommended",
+            "description": "Review quality falls off a cliff beyond that. Stack dependent PRs instead of growing one."
+          },
+          {
+            "id": "git-green-ci",
+            "title": "CI must be green before merge",
+            "severity": "required",
+            "description": "Lint, type-check and build all pass. Never merge with a failing or skipped required check."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "security",
+    "title": "Security Rules",
+    "navLabel": "Security Rule",
+    "tagline": "Assume every input is hostile",
+    "description": "Baseline controls for secrets, dependencies, and the browser runtime. These are non-negotiable — a single lapse is enough.",
+    "icon": "ShieldCheck",
+    "accent": "error",
+    "sections": [
+      {
+        "id": "secrets",
+        "title": "Secrets",
+        "summary": "Nothing sensitive reaches the client bundle.",
+        "rules": [
+          {
+            "id": "sec-no-secrets-in-repo",
+            "title": "Never commit credentials",
+            "severity": "required",
+            "description": "Keys, tokens and connection strings live in the secret manager. A committed secret is a rotated secret."
+          },
+          {
+            "id": "sec-vite-prefix",
+            "title": "Only public values may use the VITE_ prefix",
+            "severity": "required",
+            "description": "Every VITE_ variable is inlined into the shipped bundle and readable by anyone who loads the app.",
+            "example": {
+              "label": "Avoid",
+              "code": "# Inlined into the client bundle — visible to all users\nVITE_STRIPE_SECRET_KEY=sk_live_..."
+            }
+          },
+          {
+            "id": "sec-no-browser-auth",
+            "title": "Call privileged APIs from a server, not the browser",
+            "severity": "required",
+            "description": "The client proxies through your own backend, which holds the credential and enforces authorisation."
+          }
+        ]
+      },
+      {
+        "id": "input",
+        "title": "Input & output",
+        "summary": "Untrusted data never becomes executable.",
+        "rules": [
+          {
+            "id": "sec-no-dangerous-html",
+            "title": "Avoid dangerouslySetInnerHTML",
+            "severity": "avoid",
+            "description": "If rich text is unavoidable, sanitise with a maintained library before it reaches the DOM."
+          },
+          {
+            "id": "sec-validate-boundary",
+            "title": "Validate at the trust boundary",
+            "severity": "required",
+            "description": "Parse and check API responses with a schema. A TypeScript interface is erased at runtime and proves nothing."
+          },
+          {
+            "id": "sec-safe-links",
+            "title": "External links need rel=\"noopener noreferrer\"",
+            "severity": "required",
+            "description": "Without it, target=\"_blank\" hands the opened page a reference to your window.",
+            "example": {
+              "label": "Preferred",
+              "code": "<a href={url} target=\"_blank\" rel=\"noopener noreferrer\">Docs</a>"
+            }
+          }
+        ]
+      },
+      {
+        "id": "supply-chain",
+        "title": "Dependencies",
+        "summary": "Every package is code you ship.",
+        "rules": [
+          {
+            "id": "sec-lockfile",
+            "title": "Commit the lockfile, install with npm ci",
+            "severity": "required",
+            "description": "Reproducible installs are the only way to know what actually shipped."
+          },
+          {
+            "id": "sec-audit",
+            "title": "Triage advisories within one sprint",
+            "severity": "recommended",
+            "description": "Run npm audit in CI. Critical and high findings on production dependencies block release."
+          }
+        ]
+      }
+    ]
+  }
+]
