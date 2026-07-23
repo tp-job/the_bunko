@@ -18,10 +18,10 @@ mkdir -p .claude/skills/${skill.id}
 # Agents pick it up on the next session — no restart needed.`
 
 const AgentDetailContent: FC<AgentDetailContentProps> = ({ skill }) => (
-  <div className="relative flex flex-col items-center">
+  <div className="relative flex flex-col">
 
     {/* Hero */}
-    <div className="w-full max-w-6xl px-8 md:px-12 pt-8 pb-24 flex flex-col md:flex-row gap-12 md:gap-16 items-center md:items-start relative mx-auto font-body">
+    <div className="w-full pb-16 flex flex-col md:flex-row gap-12 md:gap-16 items-center md:items-start relative">
 
       {/* Skill "cover" */}
       <div className="flex-shrink-0 z-10">
@@ -93,8 +93,8 @@ const AgentDetailContent: FC<AgentDetailContentProps> = ({ skill }) => (
     </div>
 
     {/* Detail surface */}
-    <div className="w-full px-6 md:px-12">
-      <div className="bg-surface-container-low/60 backdrop-blur-2xl rounded-t-[3rem] border-x border-t border-white/5 p-8 md:p-16 flex flex-col lg:flex-row gap-16 shadow-2xl">
+    <div className="w-full">
+      <div className="bg-surface-container-low/60 backdrop-blur-2xl rounded-3xl border border-white/5 p-8 md:p-12 flex flex-col lg:flex-row gap-16 shadow-2xl">
 
         {/* The skill itself */}
         <div className="flex-1 min-w-0">

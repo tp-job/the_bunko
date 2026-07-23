@@ -1,5 +1,7 @@
 import type { FC } from 'react'
 import { Link } from 'react-router-dom'
+import PageShell from '../layouts/PageShell'
+import Breadcrumbs from '../components/Breadcrumbs'
 import { ChevronRight, ArrowLeft } from 'lucide-react'
 import { Badge } from '../components/ui/badge'
 
@@ -35,76 +37,66 @@ const faqs = [
 ]
 
 const HelpPage: FC = () => (
-  <div className="relative flex flex-col min-h-screen pb-20" style={{ backgroundColor: 'var(--color-background)' }}>
-    <div className="flex-1 px-8 md:px-16 py-12 lg:max-w-3xl mx-auto w-full font-body">
+  <PageShell width="narrow">
+    <Breadcrumbs trail={[{ label: 'Help' }]} />
 
-      {/* Breadcrumbs */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[10px] font-headline uppercase tracking-[0.2em] text-white/40 mb-8">
-        <Link to="/dashboard" className="hover:text-primary transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)]">
-          The Bunko
-        </Link>
-        <ChevronRight size={10} aria-hidden="true" />
-        <span className="text-white" aria-current="page">Help</span>
-      </nav>
+    {/* Hero */}
+    <header className="mb-14">
+      <Badge variant="primary" className="mb-5">Help</Badge>
+      <h1 className="font-headline text-5xl md:text-6xl font-black tracking-tighter mb-4 text-white">
+        Questions & answers
+      </h1>
+      <p className="text-xl text-white/60 font-light leading-relaxed max-w-2xl">
+        The short version: find it, copy it, paste it into your project. Here's
+        everything else.
+      </p>
+    </header>
 
-      {/* Hero */}
-      <header className="mb-14">
-        <Badge variant="primary" className="mb-5">Help</Badge>
-        <h1 className="font-headline text-5xl md:text-6xl font-black tracking-tighter mb-4 text-white">
-          Questions & answers
-        </h1>
-        <p className="text-xl text-white/60 font-light leading-relaxed max-w-2xl">
-          The short version: find it, copy it, paste it into your project. Here's
-          everything else.
-        </p>
-      </header>
-
-      {/* FAQ */}
-      <div className="space-y-4 mb-16">
-        {faqs.map((item) => (
-          <details
-            key={item.q}
-            className="group p-6 rounded-2xl bg-white/5 border border-white/10 open:border-white/20 transition-colors"
-          >
-            <summary className="font-headline font-bold text-white cursor-pointer list-none flex items-center justify-between gap-4">
-              {item.q}
-              <ChevronRight size={16} className="flex-shrink-0 transition-transform group-open:rotate-90 text-white/30" aria-hidden="true" />
-            </summary>
-            <p className="text-sm text-white/50 leading-relaxed mt-4 font-light">{item.a}</p>
-          </details>
-        ))}
-      </div>
-
-      {/* Report / contact */}
-      <div className="bg-surface-container-high rounded-2xl p-8 border-l-4 border-primary shadow-2xl mb-16">
-        <h4 className="font-headline font-black text-primary text-sm uppercase tracking-widest mb-3">
-          Still stuck?
-        </h4>
-        <p className="text-sm text-white/60 leading-relaxed font-light">
-          Open an issue on{' '}
-          <a
-            href="https://github.com/tp-job/the_bunko/issues"
-            target="_blank"
-            rel="noreferrer"
-            className="text-white/80 hover:text-primary underline underline-offset-2 transition-colors"
-          >
-            github.com/tp-job/the_bunko/issues
-          </a>{' '}
-          with what you were trying to do and what happened instead.
-        </p>
-      </div>
-
-      {/* Footer nav */}
-      <nav className="pt-8 border-t border-white/5">
-        <Link to="/dashboard" className="group inline-flex rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)]">
-          <span className="flex items-center gap-3 font-headline font-black text-white group-hover:text-primary transition-colors text-sm uppercase tracking-widest">
-            <ArrowLeft size={18} aria-hidden="true" />
-            Dashboard
-          </span>
-        </Link>
-      </nav>
+    {/* FAQ */}
+    <div className="space-y-4 mb-16">
+      {faqs.map((item) => (
+        <details
+          key={item.q}
+          className="group p-6 rounded-2xl bg-white/5 border border-white/10 open:border-white/20 transition-colors"
+        >
+          <summary className="font-headline font-bold text-white cursor-pointer list-none flex items-center justify-between gap-4">
+            {item.q}
+            <ChevronRight size={16} className="flex-shrink-0 transition-transform group-open:rotate-90 text-white/30" aria-hidden="true" />
+          </summary>
+          <p className="text-sm text-white/50 leading-relaxed mt-4 font-light">{item.a}</p>
+        </details>
+      ))}
     </div>
-  </div>
+
+    {/* Report / contact */}
+    <div className="bg-surface-container-high rounded-2xl p-8 border-l-4 border-primary shadow-2xl mb-16">
+      <h4 className="font-headline font-black text-primary text-sm uppercase tracking-widest mb-3">
+        Still stuck?
+      </h4>
+      <p className="text-sm text-white/60 leading-relaxed font-light">
+        Open an issue on{' '}
+        <a
+          href="https://github.com/tp-job/the_bunko/issues"
+          target="_blank"
+          rel="noreferrer"
+          className="text-white/80 hover:text-primary underline underline-offset-2 transition-colors"
+        >
+          github.com/tp-job/the_bunko/issues
+        </a>{' '}
+        with what you were trying to do and what happened instead.
+      </p>
+    </div>
+
+    {/* Footer nav */}
+    <nav className="pt-8 border-t border-white/5">
+      <Link to="/dashboard" className="group inline-flex rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)]">
+        <span className="flex items-center gap-3 font-headline font-black text-white group-hover:text-primary transition-colors text-sm uppercase tracking-widest">
+          <ArrowLeft size={18} aria-hidden="true" />
+          Dashboard
+        </span>
+      </Link>
+    </nav>
+  </PageShell>
 )
 
 export default HelpPage

@@ -4,6 +4,7 @@ import { computeDashboardStats, computeMonthlyAdditions, skillCategoryBreakdown 
 import { skills } from '../data/skill_data'
 import { prompts } from '../data/prompts'
 import StatCard from '../components/StatCard'
+import PageShell from '../layouts/PageShell'
 import ActivityChart from '../components/ActivityChart'
 import CategoryPieChart from '../components/CategoryPieChart'
 import LiveClock from '../components/LiveClock'
@@ -19,7 +20,7 @@ const DashboardPage: FC = () => {
   const recentSkills = skills.slice(0, RECENT_COUNT) // already sorted newest-first by dateAdded
 
   return (
-    <div className="px-8 pb-12 pt-8 space-y-8" style={{ backgroundColor: 'var(--color-background)' }}>
+    <PageShell width="wide" className="space-y-8">
 
       {/* Live status line */}
       <div className="flex items-center justify-between">
@@ -133,7 +134,7 @@ const DashboardPage: FC = () => {
           </table>
         </div>
       </section>
-    </div>
+    </PageShell>
   )
 }
 
