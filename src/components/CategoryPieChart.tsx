@@ -35,7 +35,7 @@ const CategoryPieChart: FC<CategoryPieChartProps> = ({ data, unit = 'items' }) =
                 if (active && payload && payload.length) {
                   const d = payload[0].payload as CategoryDataPoint
                   return (
-                    <div className="rounded-lg px-3 py-2 border border-white/10" style={{ backgroundColor: 'var(--color-surface-container-highest)', fontFamily: 'Space Grotesk, sans-serif' }}>
+                    <div className="rounded-lg px-3 py-2 border border-white/10" style={{ backgroundColor: 'var(--color-surface-container-highest)' }}>
                       <p className="text-sm font-bold text-white">{d.name}</p>
                       <p className="text-xs text-[var(--color-on-surface-variant)]">{d.value} {unit}</p>
                     </div>
@@ -48,10 +48,10 @@ const CategoryPieChart: FC<CategoryPieChartProps> = ({ data, unit = 'items' }) =
         </ResponsiveContainer>
         {/* Center label */}
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-          <span className="text-2xl font-black text-white" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
+          <span className="text-2xl font-black text-white">
             {total}
           </span>
-          <span className="text-[10px] text-[var(--color-on-surface-variant)] font-bold uppercase" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
+          <span className="text-[10px] text-[var(--color-on-surface-variant)] font-bold uppercase">
             {unit}
           </span>
         </div>
@@ -65,7 +65,7 @@ const CategoryPieChart: FC<CategoryPieChartProps> = ({ data, unit = 'items' }) =
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: d.color }} />
               <span className="text-sm text-white">{d.name}</span>
             </div>
-            <span className="text-sm font-black text-white" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
+            <span className="text-sm font-black text-white">
               {d.value}
             </span>
           </div>

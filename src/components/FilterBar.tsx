@@ -2,9 +2,10 @@ import type { FC } from 'react'
 import { Search } from 'lucide-react'
 
 interface FilterBarProps<T extends string = string> {
-  categories: readonly T[]
-  activeCategory: T
-  onCategoryChange: (category: T) => void
+  /** Omit to render a search-only bar — used where category picking lives in the sidebar instead. */
+  categories?: readonly T[]
+  activeCategory?: T
+  onCategoryChange?: (category: T) => void
   search: string
   onSearchChange: (value: string) => void
   searchPlaceholder?: string
@@ -13,8 +14,8 @@ interface FilterBarProps<T extends string = string> {
 }
 
 /**
- * Category chips plus a search field — shared by the Skill and Prompt libraries
- * so both filter rows behave and measure identically.
+ * Category chips plus a search field. Categories are optional — pages that
+ * surface category picking in the sidebar instead just get the search field.
  */
 const FilterBar: FC<FilterBarProps> = ({
   categories,
@@ -26,27 +27,31 @@ const FilterBar: FC<FilterBarProps> = ({
   searchLabel,
 }) => (
   <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-10">
-    <div className="flex flex-wrap gap-2">
-      {categories.map((category) => {
-        const isActive = activeCategory === category
-        return (
-          <button
-            key={category}
-            type="button"
-            onClick={() => onCategoryChange(category)}
-            aria-pressed={isActive}
-            className="font-headline px-4 py-2 rounded-full font-bold text-[11px] uppercase tracking-widest transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
-            style={{
-              backgroundColor: isActive ? 'var(--color-primary)' : 'rgba(38,38,38,0.8)',
-              color: isActive ? 'var(--color-on-primary)' : 'rgba(255,255,255,0.5)',
-              border: isActive ? 'none' : '1px solid rgba(72,72,72,0.3)',
-            }}
-          >
-            {category}
-          </button>
-        )
-      })}
-    </div>
+    {categories && categories.length > 0 ? (
+      <div className="flex flex-wrap gap-2">
+        {categories.map((category) => {
+          const isActive = activeCategory === category
+          return (
+            <button
+              key={category}
+              type="button"
+              onClick={() => onCategoryChange?.(category)}
+              aria-pressed={isActive}
+              className="font-headline px-4 py-2 rounded-full font-bold text-[11px] uppercase tracking-widest transition-all duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+              style={{
+                backgroundColor: isActive ? 'var(--color-primary)' : 'rgba(38,38,38,0.8)',
+                color: isActive ? 'var(--color-on-primary)' : 'rgba(255,255,255,0.5)',
+                border: isActive ? 'none' : '1px solid rgba(72,72,72,0.3)',
+              }}
+            >
+              {category}
+            </button>
+          )
+        })}
+      </div>
+    ) : (
+      <div />
+    )}
 
     <div className="relative flex-shrink-0">
       <Search

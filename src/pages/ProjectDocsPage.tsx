@@ -78,7 +78,7 @@ const ProjectDocsPage: FC = () => {
 
       <div className="space-y-16">
         {/* How to use it */}
-        <section>
+        <section id="how-to-use-it" className="scroll-mt-28">
           <h2 className="font-headline text-2xl font-black mb-6 flex items-center gap-3 text-white uppercase tracking-widest">
             How to use it
             <span className="h-px flex-1 bg-outline-variant/20" aria-hidden="true" />
@@ -109,7 +109,7 @@ const ProjectDocsPage: FC = () => {
         </section>
 
         {/* Project structure */}
-        <section>
+        <section id="project-structure" className="scroll-mt-28">
           <h2 className="font-headline text-2xl font-black mb-6 flex items-center gap-3 text-white uppercase tracking-widest">
             <FolderTree size={20} className="text-primary" aria-hidden="true" />
             Project structure
@@ -124,7 +124,7 @@ const ProjectDocsPage: FC = () => {
         </section>
 
         {/* Adding content */}
-        <section>
+        <section id="adding-a-skill" className="scroll-mt-28">
           <h2 className="font-headline text-2xl font-black mb-6 flex items-center gap-3 text-white uppercase tracking-widest">
             <Layers size={20} className="text-primary" aria-hidden="true" />
             Adding a new skill
@@ -137,7 +137,7 @@ const ProjectDocsPage: FC = () => {
         </section>
 
         {/* Tech stack */}
-        <section>
+        <section id="built-with" className="scroll-mt-28">
           <h2 className="font-headline text-2xl font-black mb-6 flex items-center gap-3 text-white uppercase tracking-widest">
             <Wrench size={20} className="text-primary" aria-hidden="true" />
             Built with
@@ -154,7 +154,7 @@ const ProjectDocsPage: FC = () => {
         </section>
 
         {/* Deployment pointer */}
-        <div className="bg-surface-container-high rounded-2xl p-8 border-l-4 border-primary shadow-2xl">
+        <div id="deploying" className="scroll-mt-28 bg-surface-container-high rounded-2xl p-8 border-l-4 border-primary shadow-2xl">
           <h4 className="font-headline font-black text-primary text-sm uppercase tracking-widest mb-3">
             Deploying this site
           </h4>

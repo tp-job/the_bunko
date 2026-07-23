@@ -1,33 +1,31 @@
 import { type FC, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { X } from 'lucide-react'
 import { skills } from '../data/skill_data'
 import SkillCard from '../components/SkillCard'
 import PageShell from '../layouts/PageShell'
 import Breadcrumbs from '../components/Breadcrumbs'
 import PageHeader from '../components/PageHeader'
 import FilterBar from '../components/FilterBar'
-import { skillCategories, type SkillCategory } from '../types/skill'
+import type { SkillCategory } from '../types/skill'
 import { usePreferences } from '../lib/preferences'
-
-const filters: (SkillCategory | 'All')[] = ['All', ...skillCategories]
 
 const SkillLibraryPage: FC = () => {
   const { density } = usePreferences()
   const [searchParams, setSearchParams] = useSearchParams()
-  const activeCategory = (searchParams.get('category') as SkillCategory | null) ?? 'All'
+  const activeCategory = searchParams.get('category') as SkillCategory | null
   const [search, setSearch] = useState('')
 
-  const setActiveCategory = (category: string) => {
+  const clearCategory = () => {
     const next = new URLSearchParams(searchParams)
-    if (category === 'All') next.delete('category')
-    else next.set('category', category)
+    next.delete('category')
     setSearchParams(next)
   }
 
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase()
     return skills.filter((skill) => {
-      if (activeCategory !== 'All' && skill.category !== activeCategory) return false
+      if (activeCategory && skill.category !== activeCategory) return false
       if (!query) return true
       return (
         skill.title.toLowerCase().includes(query) ||
@@ -50,15 +48,24 @@ const SkillLibraryPage: FC = () => {
           <>
             Ready-to-use <code className="font-mono text-white/70">SKILL.md</code> files. Copy one into{' '}
             <code className="font-mono text-white/70">.claude/skills/</code> and your agent picks it up
-            on the next session.
+            on the next session. Browse by category in the sidebar.
           </>
         }
       />
 
+      {activeCategory && (
+        <button
+          type="button"
+          onClick={clearCategory}
+          className="font-headline inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest transition-colors hover:bg-white/10"
+          style={{ backgroundColor: 'rgba(230,253,84,0.1)', color: 'var(--color-primary)' }}
+        >
+          {activeCategory}
+          <X size={12} aria-hidden="true" />
+        </button>
+      )}
+
       <FilterBar
-        categories={filters}
-        activeCategory={activeCategory}
-        onCategoryChange={setActiveCategory}
         search={search}
         onSearchChange={setSearch}
         searchLabel="Search skills"

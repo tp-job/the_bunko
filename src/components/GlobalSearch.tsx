@@ -4,9 +4,10 @@ import { Search } from 'lucide-react'
 import { skills } from '../data/skill_data'
 import { prompts } from '../data/prompts'
 import { ruleSets } from '../data/rules'
+import { tools, toolHost } from '../data/tools'
 
 interface Hit {
-  kind: 'Skill' | 'Prompt' | 'Rules'
+  kind: 'Skill' | 'Prompt' | 'Rules' | 'Tool'
   title: string
   subtitle: string
   to: string
@@ -26,6 +27,11 @@ const searchIndex: Hit[] = [
   ...ruleSets.map((r): Hit => ({
     kind: 'Rules', title: r.title, subtitle: r.tagline, to: `/rules/${r.slug}`, icon: 'gavel',
     text: `${r.title} ${r.tagline} ${r.description}`.toLowerCase(),
+  })),
+  // Tools link to the directory page, not the external site — search stays internal.
+  ...tools.map((t): Hit => ({
+    kind: 'Tool', title: t.name, subtitle: toolHost(t.url), to: '/tools', icon: 'construction',
+    text: `${t.name} ${t.detail} ${toolHost(t.url)}`.toLowerCase(),
   })),
 ]
 

@@ -1,0 +1,402 @@
+[
+  {
+    "name": "React",
+    "detail": "A JavaScript library for building user interfaces",
+    "url": "https://react.dev"
+  },
+  {
+    "name": "Next.js",
+    "detail": "The React Framework for the Web",
+    "url": "https://nextjs.org"
+  },
+  {
+    "name": "Three.js",
+    "detail": "JavaScript 3D Library",
+    "url": "https://threejs.org"
+  },
+  {
+    "name": "Tailwind CSS",
+    "detail": "Rapidly build modern websites without ever leaving your HTML",
+    "url": "https://tailwindcss.com"
+  },
+  {
+    "name": "CodePen",
+    "detail": "Online Code Editor and Front End Web Developer Community",
+    "url": "https://codepen.io"
+  },
+  {
+    "name": "Motion",
+    "detail": "Animation library for React and modern web development (prev Framer Motion)",
+    "url": "https://motion.dev"
+  },
+  {
+    "name": "GSAP",
+    "detail": "Professional-grade JavaScript animation for the modern web",
+    "url": "https://gsap.com"
+  },
+  {
+    "name": "React Bits",
+    "detail": "Animated UI Components For React",
+    "url": "https://reactbits.dev"
+  },
+  {
+    "name": "Anime.js",
+    "detail": "JavaScript Animation Engine",
+    "url": "https://animejs.com"
+  },
+  {
+    "name": "Toools.design",
+    "detail": "An archive of 1,500+ Design Resources",
+    "url": "https://www.toools.design"
+  },
+  {
+    "name": "barba.js",
+    "detail": "Create smooth and fluid transitions between each page transitions",
+    "url": "https://barba.js.org"
+  },
+  {
+    "name": "Spline",
+    "detail": "3D Design tool in the browser to create interactive 3D web experiences",
+    "url": "https://spline.design"
+  },
+  {
+    "name": "Swiper",
+    "detail": "The Most Modern Mobile Touch Slider",
+    "url": "https://swiperjs.com"
+  },
+  {
+    "name": "Prisma",
+    "detail": "Quickstart: Prisma ORM with Prisma Postgres",
+    "url": "https://www.prisma.io"
+  },
+  {
+    "name": "Clerk",
+    "detail": "Authentication and User Management for Next.js & React",
+    "url": "https://clerk.com"
+  },
+  {
+    "name": "Liveblocks",
+    "detail": "Ready-made AI copilot and collaboration infrastructure",
+    "url": "https://liveblocks.io"
+  },
+  {
+    "name": "Lenis",
+    "detail": "Smooth Scroll library for modern web applications",
+    "url": "https://lenis.darkroom.engineering"
+  },
+  {
+    "name": "Hono",
+    "detail": "Web framework built on Web Standards, ultrafast and lightweight",
+    "url": "https://hono.dev"
+  },
+  {
+    "name": "Zod",
+    "detail": "TypeScript-first schema validation with static type inference",
+    "url": "https://zod.dev"
+  },
+  {
+    "name": "tRPC",
+    "detail": "Move fast and break nothing - End-to-end typesafe APIs made easy",
+    "url": "https://trpc.io"
+  },
+  {
+    "name": "mo.js",
+    "detail": "Motion graphics toolset for the web",
+    "url": "https://mojs.github.io"
+  },
+  {
+    "name": "Google Fonts",
+    "detail": "Browse fonts, icons, and developer resources for web typography",
+    "url": "https://fonts.google.com"
+  },
+  {
+    "name": "Apple Developer Fonts",
+    "detail": "Design resources and system fonts for Apple platforms",
+    "url": "https://developer.apple.com/fonts/"
+  },
+  {
+    "name": "React Icons",
+    "detail": "Include popular icons in your React projects easily with react-icons",
+    "url": "https://react-icons.github.io/react-icons/"
+  },
+  {
+    "name": "Iconfinder",
+    "detail": "Find Icons with the Perfect Look & Feel for your next project",
+    "url": "https://www.iconfinder.com"
+  },
+  {
+    "name": "Remix Icon",
+    "detail": "Open source neutral-style icon library for designers and developers",
+    "url": "https://remixicon.com"
+  },
+  {
+    "name": "Boxicons",
+    "detail": "High Quality Web Icons open source and ready to use",
+    "url": "https://boxicons.com"
+  },
+  {
+    "name": "Bootstrap Icons",
+    "detail": "Official open source SVG icon library for Bootstrap",
+    "url": "https://icons.getbootstrap.com"
+  },
+  {
+    "name": "Heroicons",
+    "detail": "Beautiful hand-crafted SVG icons, by the makers of Tailwind CSS",
+    "url": "https://heroicons.com"
+  },
+  {
+    "name": "Font Pairings",
+    "detail": "Fontshare quality fonts and professional pairing recommendations",
+    "url": "https://www.fontshare.com"
+  },
+  {
+    "name": "Lucide",
+    "detail": "Beautiful & consistent open source icons",
+    "url": "https://lucide.dev"
+  },
+  {
+    "name": "IconScout",
+    "detail": "Download free and premium icons, illustrations, and 3D assets",
+    "url": "https://iconscout.com"
+  },
+  {
+    "name": "Uiverse",
+    "detail": "The Largest Library of Open-Source UI and CSS Elements",
+    "url": "https://uiverse.io"
+  },
+  {
+    "name": "cdnjs",
+    "detail": "The #1 free and open source CDN built to make life easier for developers",
+    "url": "https://cdnjs.com"
+  },
+  {
+    "name": "Free Favicon Maker",
+    "detail": "Create SVG & PNG favicons for your websites easily",
+    "url": "https://favicon.io"
+  },
+  {
+    "name": "Flaticon",
+    "detail": "Free and premium vector icons in SVG, PSD, PNG, EPS formats",
+    "url": "https://www.flaticon.com"
+  },
+  {
+    "name": "SVG Repo",
+    "detail": "Free SVG Vectors and Icons library",
+    "url": "https://www.svgrepo.com"
+  },
+  {
+    "name": "Simple Icons",
+    "detail": "SVG icons for popular brands and technologies",
+    "url": "https://simpleicons.org"
+  },
+  {
+    "name": "Iconduck",
+    "detail": "Open source icons and illustrations library",
+    "url": "https://iconduck.com"
+  },
+  {
+    "name": "Iconsax",
+    "detail": "Modern and clean icon library for UI/UX design",
+    "url": "https://iconsax.io"
+  },
+  {
+    "name": "3dicons",
+    "detail": "Open Source & Free Premium 3D Icons for designers",
+    "url": "https://3dicons.co"
+  },
+  {
+    "name": "Icoon",
+    "detail": "3D Icon library and flat design asset provider",
+    "url": "https://icoon.io"
+  },
+  {
+    "name": "Peace Marker Font",
+    "detail": "Free downloadable marker style font for creative projects",
+    "url": "https://www.dafont.com"
+  },
+  {
+    "name": "daisyUI",
+    "detail": "Tailwind CSS Components plugin for clean component design",
+    "url": "https://daisyui.com"
+  },
+  {
+    "name": "Headless UI",
+    "detail": "Unstyled, fully accessible UI components for Tailwind CSS",
+    "url": "https://headlessui.com"
+  },
+  {
+    "name": "Radix UI",
+    "detail": "Unstyled, accessible components for building high-quality design systems",
+    "url": "https://www.radix-ui.com"
+  },
+  {
+    "name": "Material UI",
+    "detail": "React components that implement Google's Material Design",
+    "url": "https://mui.com"
+  },
+  {
+    "name": "PrebuiltUI",
+    "detail": "Free Tailwind CSS UI Components and sections",
+    "url": "https://prebuiltui.com"
+  },
+  {
+    "name": "Free HTML Landing Page Templates",
+    "detail": "Ready-to-use landing page templates built for web developers",
+    "url": "https://html5up.net"
+  },
+  {
+    "name": "Flowbite",
+    "detail": "Open-source component library built on top of Tailwind CSS",
+    "url": "https://flowbite.com"
+  },
+  {
+    "name": "VengeanceUI",
+    "detail": "Premium React Components for modern web apps",
+    "url": "https://vengeanceui.com"
+  },
+  {
+    "name": "Recharts",
+    "detail": "A composable charting library built on React components",
+    "url": "https://recharts.org"
+  },
+  {
+    "name": "Socket.IO",
+    "detail": "Bidirectional and low-latency communication for real-time web apps",
+    "url": "https://socket.io"
+  },
+  {
+    "name": "Dynamic Navigation",
+    "detail": "React Component for building responsive navigational structures",
+    "url": "https://github.com"
+  },
+  {
+    "name": "Website Templates UI Kits",
+    "detail": "Free downloadable UI kits and website templates",
+    "url": "https://uikit.io"
+  },
+  {
+    "name": "Magic UI",
+    "detail": "UI library for Design Engineers with animated components",
+    "url": "https://magicui.design"
+  },
+  {
+    "name": "Animate UI",
+    "detail": "Animated React Components for high-end interfaces",
+    "url": "https://animate-ui.com"
+  },
+  {
+    "name": "Acernity UI",
+    "detail": "Beautiful Tailwind CSS and Framer Motion components",
+    "url": "https://ui.aceternity.com"
+  },
+  {
+    "name": "Eldora UI",
+    "detail": "Open-source landing page components built with React and Tailwind",
+    "url": "https://eldoraui.site"
+  },
+  {
+    "name": "BuouUI",
+    "detail": "Modern UI component library for web applications",
+    "url": "https://buouui.com"
+  },
+  {
+    "name": "Cult UI",
+    "detail": "Shadcn UI Components, Blocks, and design additions",
+    "url": "https://www.cult-ui.com"
+  },
+  {
+    "name": "Uilora",
+    "detail": "Premium UI Components for Next.js applications",
+    "url": "https://uilora.com"
+  },
+  {
+    "name": "Community UI Components",
+    "detail": "Discover community-made UI components and snippets",
+    "url": "https://ui.dev"
+  },
+  {
+    "name": "Free Animated ReactJS Components",
+    "detail": "Open source animated components built for ReactJS",
+    "url": "https://reactcomponents.com"
+  },
+  {
+    "name": "Floating UI",
+    "detail": "Create tooltips, popovers, dropdowns, and more with floating elements",
+    "url": "https://floating-ui.com"
+  },
+  {
+    "name": "HTML5 UP",
+    "detail": "Responsive HTML5 and CSS3 site templates",
+    "url": "https://html5up.net"
+  },
+  {
+    "name": "CSS Gradient",
+    "detail": "Generator, Maker, and Background color tool for web designs",
+    "url": "https://cssgradient.io"
+  },
+  {
+    "name": "Glassmorphism CSS Generator",
+    "detail": "Square glass effect generator using CSS backdrop-filter",
+    "url": "https://glassmorphism.com"
+  },
+  {
+    "name": "Neumorphism CSS Shadow Generator",
+    "detail": "Soft UI shadow generator for modern CSS designs",
+    "url": "https://neumorphism.io"
+  },
+  {
+    "name": "Tailwind CSS Color Generator",
+    "detail": "UI Colors generator specifically tailored for Tailwind configs",
+    "url": "https://uicolors.app"
+  },
+  {
+    "name": "Fancy Border Radius Generator",
+    "detail": "Create organic, complex border-radius shapes easily",
+    "url": "https://9elements.github.io/fancy-border-radius/"
+  },
+  {
+    "name": "Get Waves",
+    "detail": "Create SVG waves for your UI designs and web dividers",
+    "url": "https://getwaves.io"
+  },
+  {
+    "name": "Favicon Generator",
+    "detail": "The best favicon generator for multi-platform web support",
+    "url": "https://realfavicongenerator.net"
+  },
+  {
+    "name": "Adobe Color",
+    "detail": "Color palette generator, harmony finder, and accessibility checker",
+    "url": "https://color.adobe.com"
+  },
+  {
+    "name": "Recraft Projects",
+    "detail": "AI-powered vector art and graphic generation design tool",
+    "url": "https://www.recraft.ai"
+  },
+  {
+    "name": "Online Flowchart & Diagrams Editor",
+    "detail": "Create diagrams, flowcharts, and system architecture mockups",
+    "url": "https://app.diagrams.net"
+  },
+  {
+    "name": "Glass3D Generator",
+    "detail": "Tool for generating 3D glass effect components and shaders",
+    "url": "https://glass3d.io"
+  },
+  {
+    "name": "Mocku",
+    "detail": "Mockup Generator for devices, browser frames, and promotional banners",
+    "url": "https://mocku.com"
+  },
+  {
+    "name": "Adobe Express Image Converter",
+    "detail": "Free Online Image Converter for various graphic formats",
+    "url": "https://www.adobe.com/express/feature/image/convert"
+  },
+  {
+    "name": "SVG to Code Converter",
+    "detail": "Extract SVG source code and optimize vector paths for web use",
+    "url": "https://www.svgator.com"
+  }
+]

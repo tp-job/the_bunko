@@ -1,0 +1,27 @@
+export interface HeaderLink {
+  label: string
+  to: string
+}
+
+/** Top-level sections, shown inline in the header — the first tier of nav. */
+export const headerNav: HeaderLink[] = [
+  { label: 'Dashboard', to: '/dashboard' },
+  { label: 'Skills', to: '/library' },
+  { label: 'Prompts', to: '/prompts' },
+  { label: 'Tools', to: '/tools' },
+  { label: 'Rules', to: '/rules' },
+  { label: 'Docs', to: '/docs' },
+]
+
+export type Section = 'dashboard' | 'library' | 'prompts' | 'tools' | 'rules' | 'docs' | 'other'
+
+/** Which section a path belongs to — drives both header highlighting and sidebar content. */
+export function sectionFor(pathname: string): Section {
+  if (pathname === '/dashboard') return 'dashboard'
+  if (pathname.startsWith('/library')) return 'library'
+  if (pathname.startsWith('/prompts')) return 'prompts'
+  if (pathname.startsWith('/tools')) return 'tools'
+  if (pathname.startsWith('/rules')) return 'rules'
+  if (pathname.startsWith('/docs')) return 'docs'
+  return 'other'
+}

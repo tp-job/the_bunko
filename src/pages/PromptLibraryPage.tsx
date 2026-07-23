@@ -1,26 +1,31 @@
 import { useMemo, useState, type FC } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { ArrowRight, Sparkles, X } from 'lucide-react'
 import { Badge } from '../components/ui/badge'
 import CopyButton from '../components/CopyButton'
 import PageShell from '../layouts/PageShell'
 import Breadcrumbs from '../components/Breadcrumbs'
 import PageHeader from '../components/PageHeader'
 import FilterBar from '../components/FilterBar'
-import { prompts, promptCategories } from '../data/prompts'
+import { prompts } from '../data/prompts'
 import { usePreferences } from '../lib/preferences'
-
-const filters = ['All', ...promptCategories]
 
 const PromptLibraryPage: FC = () => {
   const { density } = usePreferences()
   const [search, setSearch] = useState('')
-  const [activeCategory, setActiveCategory] = useState('All')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const activeCategory = searchParams.get('category')
+
+  const clearCategory = () => {
+    const next = new URLSearchParams(searchParams)
+    next.delete('category')
+    setSearchParams(next)
+  }
 
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase()
     return prompts.filter((prompt) => {
-      if (activeCategory !== 'All' && prompt.category !== activeCategory) return false
+      if (activeCategory && prompt.category !== activeCategory) return false
       if (!query) return true
       return (
         prompt.title.toLowerCase().includes(query) ||
@@ -38,13 +43,22 @@ const PromptLibraryPage: FC = () => {
         badge="Library"
         meta={`${prompts.length} Prompts`}
         title={<>Prompt <span className="text-[var(--color-primary)]">Library</span></>}
-        description="Ready-to-use prompts for the tasks your agents run every day. Copy one, drop in your context, and go."
+        description="Ready-to-use prompts for the tasks your agents run every day. Copy one, drop in your context, and go. Browse by category in the sidebar."
       />
 
+      {activeCategory && (
+        <button
+          type="button"
+          onClick={clearCategory}
+          className="font-headline inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest transition-colors hover:bg-white/10"
+          style={{ backgroundColor: 'rgba(230,253,84,0.1)', color: 'var(--color-primary)' }}
+        >
+          {activeCategory}
+          <X size={12} aria-hidden="true" />
+        </button>
+      )}
+
       <FilterBar
-        categories={filters}
-        activeCategory={activeCategory}
-        onCategoryChange={setActiveCategory}
         search={search}
         onSearchChange={setSearch}
         searchLabel="Search prompts"

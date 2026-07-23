@@ -9,6 +9,7 @@ import RulesPage from './pages/RulesPage'
 import RuleDetailPage from './pages/RuleDetailPage'
 import PromptLibraryPage from './pages/PromptLibraryPage'
 import PromptDetailPage from './pages/PromptDetailPage'
+import ToolsPage from './pages/ToolsPage'
 import SettingsPage from './pages/SettingsPage'
 import HelpPage from './pages/HelpPage'
 import './index.css'
@@ -30,6 +31,7 @@ function App() {
           <Route path="/rules/:slug" element={<RuleDetailPage />} />
           <Route path="/prompts" element={<PromptLibraryPage />} />
           <Route path="/prompts/:slug" element={<PromptDetailPage />} />
+          <Route path="/tools" element={<ToolsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/help" element={<HelpPage />} />
         </Route>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@200;300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
 @import "tailwindcss";
 
@@ -62,8 +62,8 @@
   --color-inverse-on-surface: #555555;
   --color-surface-tint: #e6fd54;
 
-  /* ── Font Families ── */
-  --font-headline: 'Space Grotesk', sans-serif;
+  /* ── Font Families — Inter everywhere, no exceptions ── */
+  --font-headline: 'Inter', sans-serif;
   --font-body: 'Inter', sans-serif;
   --font-label: 'Inter', sans-serif;
 
@@ -140,5 +140,22 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Mobile sidebar drawer. The open/closed position is driven by an inline
+ * style from React state (highest specificity, no cascade ambiguity with
+ * Tailwind's layered utilities). This rule only has to win at the `lg`
+ * breakpoint and up, where the sidebar is always visible regardless of state
+ * — `!important` is the one legitimate use here, since it's the sole way to
+ * beat an inline style from a media-gated stylesheet rule.
+ */
+.mobile-drawer {
+  transition: transform 300ms ease-out;
+}
+@media (min-width: 1024px) {
+  .mobile-drawer {
+    transform: translateX(0) !important;
   }
 }

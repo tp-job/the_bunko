@@ -58,7 +58,7 @@ const AgentDetailContent: FC<AgentDetailContentProps> = ({ skill }) => (
       {/* Header info */}
       <div className="pt-4 max-w-xl text-center md:text-left">
         <Badge variant="primary" className="mb-6">{skill.category}</Badge>
-        <h1 className="font-headline text-4xl md:text-5xl font-black text-white leading-tight mb-4 tracking-tight">
+        <h1 className="font-headline text-5xl md:text-6xl font-black text-white leading-tight mb-4 tracking-tighter">
           {skill.title}
         </h1>
         <p className="font-mono text-sm mb-8 text-white/40 break-all">
