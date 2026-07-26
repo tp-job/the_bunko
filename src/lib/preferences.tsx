@@ -38,7 +38,11 @@ export const PreferencesProvider: FC<{ children: ReactNode }> = ({ children }) =
   const [reduceMotion, setReduceMotion] = useState<boolean>(() => readStored().reduceMotion)
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ density, reduceMotion }))
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ density, reduceMotion }))
+    } catch {
+      // Private browsing or full storage quota — preference just won't persist.
+    }
   }, [density, reduceMotion])
 
   useEffect(() => {
@@ -57,6 +61,7 @@ export const PreferencesProvider: FC<{ children: ReactNode }> = ({ children }) =
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function usePreferences(): PreferencesContextValue {
   const ctx = useContext(PreferencesContext)
   if (!ctx) throw new Error('usePreferences must be used within a PreferencesProvider')
