@@ -1,4 +1,4 @@
-import { useEffect, useState, type FC } from 'react'
+import { useState, type FC } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import SideNavBar from './SideNavBar'
 import TopNavBar from './TopNavBar'
@@ -6,11 +6,15 @@ import TopNavBar from './TopNavBar'
 const DashboardLayout: FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const location = useLocation()
+  const routeKey = `${location.pathname}${location.search}`
 
-  // Close the mobile drawer whenever the route changes.
-  useEffect(() => {
+  // Close the mobile drawer whenever the route changes — adjusted during
+  // render rather than in an effect, so it doesn't trigger an extra pass.
+  const [prevRouteKey, setPrevRouteKey] = useState(routeKey)
+  if (routeKey !== prevRouteKey) {
+    setPrevRouteKey(routeKey)
     setSidebarOpen(false)
-  }, [location.pathname, location.search])
+  }
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--color-background)' }}>

@@ -1,11 +1,12 @@
 import { type FC, type ReactNode } from 'react'
 import { NavLink, useLocation, useSearchParams } from 'react-router-dom'
-import { BookOpen, Settings, HelpCircle, GitBranch, X, LayoutGrid } from 'lucide-react'
+import { BookOpen, Settings, HelpCircle, GitBranch, X, LayoutGrid, Bug } from 'lucide-react'
 import { RuleIcon } from '../components/RuleIcon'
 import { ruleSets } from '../data/rules'
 import { skills } from '../data/skill_data'
 import { prompts } from '../data/prompts'
 import { tools } from '../data/tools'
+import { knownIssues } from '../data/knownIssue_data'
 import { headerNav, sectionFor } from './navConfig'
 
 interface SideNavBarProps {
@@ -123,6 +124,20 @@ const ToolsNav: FC = () => (
   </NavGroup>
 )
 
+const KnownIssuesNav: FC = () => (
+  <NavGroup heading="Library">
+    <li>
+      <NavLink to="/known-issues" end className={({ isActive }) => `${navItemClass(isActive)} gap-3`}>
+        <span className="flex items-center gap-3">
+          <Bug size={15} />
+          All Known Issues
+        </span>
+        <span className="text-[10px] text-white/30 font-mono">{knownIssues.length}</span>
+      </NavLink>
+    </li>
+  </NavGroup>
+)
+
 const DocsToc: FC = () => (
   <NavGroup heading="On this page">
     {docsToc.map((item) => (
@@ -166,6 +181,8 @@ const SideNavBar: FC<SideNavBarProps> = ({ open, onClose }) => {
         return <RulesNav />
       case 'tools':
         return <ToolsNav />
+      case 'known-issues':
+        return <KnownIssuesNav />
       case 'docs':
         return <DocsToc />
       default:

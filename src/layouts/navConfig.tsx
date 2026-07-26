@@ -10,10 +10,11 @@ export const headerNav: HeaderLink[] = [
   { label: 'Prompts', to: '/prompts' },
   { label: 'Tools', to: '/tools' },
   { label: 'Rules', to: '/rules' },
+  { label: 'Known Issues', to: '/known-issues' },
   { label: 'Docs', to: '/docs' },
 ]
 
-export type Section = 'dashboard' | 'library' | 'prompts' | 'tools' | 'rules' | 'docs' | 'other'
+export type Section = 'dashboard' | 'library' | 'prompts' | 'tools' | 'rules' | 'known-issues' | 'docs' | 'other'
 
 /** Which section a path belongs to — drives both header highlighting and sidebar content. */
 export function sectionFor(pathname: string): Section {
@@ -22,6 +23,7 @@ export function sectionFor(pathname: string): Section {
   if (pathname.startsWith('/prompts')) return 'prompts'
   if (pathname.startsWith('/tools')) return 'tools'
   if (pathname.startsWith('/rules')) return 'rules'
+  if (pathname.startsWith('/known-issues')) return 'known-issues'
   if (pathname.startsWith('/docs')) return 'docs'
   return 'other'
 }

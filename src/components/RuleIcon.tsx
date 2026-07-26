@@ -17,8 +17,10 @@ export const RuleIcon: FC<RuleIconProps> = ({ name, size = 20, className }) => {
 }
 
 /** Accent tokens are stored as names in data so the data module stays style-free. */
+// eslint-disable-next-line react-refresh/only-export-components
 export const accentColor = (accent: RuleSet['accent']) => `var(--color-${accent})`
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const severityBadge: Record<
   RuleSeverity,
   { label: string; variant: 'primary' | 'ghost' | 'error' }

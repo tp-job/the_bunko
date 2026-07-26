@@ -2,19 +2,21 @@ import type { FC } from 'react'
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from 'recharts'
+import type { TooltipContentProps } from 'recharts'
+import type { NameType, ValueType } from 'recharts/types/component/DefaultTooltipContent'
 import type { ChartDataPoint } from '../types/skill'
 
 interface ActivityChartProps {
   data: ChartDataPoint[]
 }
 
-const CustomTooltip = ({ active, payload, label }: any) => {
+const CustomTooltip = ({ active, payload, label }: TooltipContentProps<ValueType, NameType>) => {
   if (active && payload && payload.length) {
     return (
       <div className="rounded-lg px-4 py-3 border border-white/10" style={{ backgroundColor: 'var(--color-surface-container-highest)' }}>
         <p className="text-white/60 text-[10px] uppercase tracking-widest font-bold mb-2">{label}</p>
-        {payload.map((p: any) => (
-          <p key={p.dataKey} className="text-sm font-bold" style={{ color: p.fill }}>
+        {payload.map((p) => (
+          <p key={String(p.dataKey)} className="text-sm font-bold" style={{ color: p.fill }}>
             {p.name}: {p.value}
           </p>
         ))}
@@ -41,7 +43,7 @@ const ActivityChart: FC<ActivityChartProps> = ({ data }) => {
             axisLine={false}
             tickLine={false}
           />
-          <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.03)' }} />
+          <Tooltip content={CustomTooltip} cursor={{ fill: 'rgba(255,255,255,0.03)' }} />
           <Legend
             wrapperStyle={{ paddingTop: '16px', fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#ababab' }}
           />
