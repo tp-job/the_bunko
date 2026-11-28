@@ -25,7 +25,7 @@ const DashboardPage: FC = () => {
       {/* Live status line */}
       <div className="flex items-center justify-between">
         <p className="text-white/40 text-sm">
-          Every number below is computed from the {skills.length + prompts.length} skill and prompt
+          Every number below is computed from {skills.length} skill summaries and {prompts.length} prompt
           files in this repo — nothing here is simulated.
         </p>
         <LiveClock className="font-mono text-xs text-white/50 flex-shrink-0" />
@@ -47,7 +47,7 @@ const DashboardPage: FC = () => {
             <h2 className="font-headline text-xl font-black text-white">Additions Over Time</h2>
           </div>
           <p className="text-[var(--color-on-surface-variant)] text-sm mb-8">
-            Skills and prompts grouped by the month each file was added
+            Skills and prompts grouped by the month each one was added
           </p>
           {monthlyAdditions.length > 0 ? (
             <ActivityChart data={monthlyAdditions} />
@@ -87,7 +87,7 @@ const DashboardPage: FC = () => {
           <table className="w-full text-left">
             <thead>
               <tr style={{ backgroundColor: 'rgba(25,25,25,0.3)' }}>
-                {['Skill', 'Category', 'Language', 'Version', 'Added', ''].map((h) => (
+                {['Skill', 'Group', 'Loads', 'Version', 'Added', ''].map((h) => (
                   <th key={h} className="font-headline px-8 py-4 text-[10px] font-black uppercase tracking-widest text-[var(--color-on-surface-variant)]">
                     {h}
                   </th>
@@ -112,7 +112,7 @@ const DashboardPage: FC = () => {
                     <Badge variant="secondary">{skill.category}</Badge>
                   </td>
                   <td className="px-8 py-5 text-sm text-[var(--color-on-surface-variant)]">
-                    {skill.language ?? '—'}
+                    {skill.hub ? 'Via hub' : 'Directly'}
                   </td>
                   <td className="px-8 py-5 text-sm text-[var(--color-on-surface-variant)]">
                     v{skill.version}

@@ -1,47 +1,32 @@
-export type SkillCategory =
-  | 'Frontend'
-  | 'Backend'
-  | 'Design'
-  | 'Security'
-  | 'Data'
-  | 'DevOps'
-  | 'Workflow'
-  | 'Docs'
-  | 'Meta'
+/** `Hub` plus the five realm folders of the agent-skill repository. */
+export type SkillCategory = 'Hub' | 'Core' | 'Design' | 'Web' | 'Stack' | 'Knowledge'
 
-export const skillCategories: SkillCategory[] = [
-  'Frontend',
-  'Backend',
-  'Design',
-  'Security',
-  'Data',
-  'DevOps',
-  'Workflow',
-  'Docs',
-  'Meta',
-]
+export const skillCategories: SkillCategory[] = ['Hub', 'Core', 'Design', 'Web', 'Stack', 'Knowledge']
 
 export interface Skill {
-  /** URL slug and skill directory name — /library/:id */
+  /** URL slug and skill folder name — /library/:id */
   id: string
   title: string
-  /** The `description` frontmatter field: what the skill does and when it triggers. */
-  description: string
   category: SkillCategory
   /** Material Symbols ligature name. */
   icon: string
-  featured?: boolean
-  dateAdded: string
-  author: string
+  /** Short description of what the skill does. */
+  summary: string
+  /** Example phrases that lead the agent to this skill. */
+  triggers: string[]
+  /** What the skill deliberately leaves to others. */
+  notFor: string
+  /** Set on a specialist: the hub that opens it. Absent when the plugin loads it directly. */
+  hub?: string
   tags: string[]
-  language?: string
-  version?: string
-  /** Path the file takes inside a project, e.g. `.claude/skills/<id>/SKILL.md`. */
+  version: string
+  /** Date the SKILL.md first appeared in the source repository. */
+  dateAdded: string
+  /** Path inside the source repository. */
   path: string
-  /** The complete SKILL.md source, frontmatter included — this is what gets copied. */
-  content: string
-  /** The markdown body without frontmatter, for preview rendering. */
-  body: string
+  sourceUrl: string
+  /** Slash command that opens it (the hub's command, for a specialist). */
+  command: string
 }
 
 export interface StatData {

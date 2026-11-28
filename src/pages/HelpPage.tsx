@@ -8,7 +8,7 @@ import { Badge } from '../components/ui/badge'
 const faqs = [
   {
     q: 'How do I use something I find here?',
-    a: 'Click Copy on any skill, prompt, or rule set — the exact file content goes on your clipboard. Skills also show the path they expect inside a project (e.g. .claude/skills/security/SKILL.md), and most items have a Save/download control if you\'d rather write the file directly.',
+    a: 'For skills, install the agent-skill plugin by following the Plugin page, then describe your task in Claude Code. For prompts and rule sets, click Copy and paste the text where you need it.',
   },
   {
     q: 'The Copy button says "Press Ctrl+C" instead of copying — what happened?',
@@ -16,11 +16,11 @@ const faqs = [
   },
   {
     q: 'What does the ⌘K search bar search?',
-    a: 'Everything at once — skill titles, tags, and categories; prompt titles and tags; and rule set names. Press Ctrl+K (or Cmd+K on Mac) from any page in the app to jump to it, or click the search bar directly.',
+    a: 'Everything at once — skill titles, tags, summaries, and example phrases; prompt titles and tags; and rule set names. Press Ctrl+K (or Cmd+K on Mac) from any page in the app to jump to it, or click the search bar directly.',
   },
   {
     q: 'How is the library organized?',
-    a: 'Skills live under categories like Frontend, Backend, Design, Security, and DevOps. Prompts are grouped by task (Review, Refactor, Debugging, and so on). Rules are grouped into sets — Code, Git, and Security — each broken into sections.',
+    a: 'Skills are grouped as in the source repository: Hub, Core, Design, Web, Stack, and Knowledge. Prompts are grouped by task (Review, Refactor, Debugging, and so on). Rules are grouped into sets — Code, Git, and Security — each broken into sections.',
   },
   {
     q: 'Do I need an account?',
@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     q: 'Where do the dashboard numbers come from?',
-    a: 'They\'re computed directly from the skill, prompt, and rule files in the repo every time the page loads — categories, monthly additions, and recent items are all real, not simulated.',
+    a: 'They\'re computed directly from the skill summaries, prompt files, and rules in the repo every time the page loads — categories, monthly additions, and recent items are all real, not simulated.',
   },
   {
     q: 'I found a bug or want to suggest a skill.',
@@ -47,7 +47,7 @@ const HelpPage: FC = () => (
         Questions & answers
       </h1>
       <p className="text-xl text-white/60 font-light leading-relaxed max-w-2xl">
-        The short version: find it, copy it, paste it into your project. Here's
+        The short version: install the plugin, then describe your task. Here's
         everything else.
       </p>
     </header>

@@ -14,6 +14,7 @@ import KnownIssuesPage from './pages/KnownIssuesPage'
 import KnownIssueDetailPage from './pages/KnownIssueDetailPage'
 import SettingsPage from './pages/SettingsPage'
 import HelpPage from './pages/HelpPage'
+import PluginPage from './pages/PluginPage'
 import './index.css'
 
 function App() {
@@ -26,6 +27,7 @@ function App() {
         {/* App with sidebar layout */}
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/plugin" element={<PluginPage />} />
           <Route path="/library" element={<SkillLibraryPage />} />
           <Route path="/library/:id" element={<SkillDetailPage />} />
           <Route path="/docs" element={<ProjectDocsPage />} />

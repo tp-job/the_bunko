@@ -12,15 +12,12 @@ interface SkillCardProps {
 }
 
 const categoryVariant: Record<SkillCategory, 'primary' | 'secondary' | 'outline' | 'error' | 'ghost'> = {
-  Frontend: 'secondary',
-  Backend: 'secondary',
+  Hub: 'primary',
+  Core: 'secondary',
   Design: 'secondary',
-  Security: 'error',
-  Data: 'ghost',
-  DevOps: 'primary',
-  Workflow: 'ghost',
-  Docs: 'outline',
-  Meta: 'primary',
+  Web: 'ghost',
+  Stack: 'ghost',
+  Knowledge: 'outline',
 }
 
 const SkillCard: FC<SkillCardProps> = ({ skill, density = 'comfortable' }) => (
@@ -42,7 +39,7 @@ const SkillCard: FC<SkillCardProps> = ({ skill, density = 'comfortable' }) => (
       <p className="font-mono text-[11px] text-white/30 mb-4 truncate">{skill.id}</p>
       {density === 'comfortable' && (
         <p className="text-sm font-light text-[var(--color-on-surface-variant)] leading-relaxed line-clamp-3">
-          {skill.description}
+          {skill.summary}
         </p>
       )}
     </div>
@@ -60,12 +57,18 @@ const SkillCard: FC<SkillCardProps> = ({ skill, density = 'comfortable' }) => (
     </div>
 
     <div className="mt-4 pt-4 border-t border-white/5 flex items-center justify-between gap-4">
-      <CopyButton
-        value={skill.content}
-        label="Copy SKILL.md"
-        title={`Copy the ${skill.title} SKILL.md`}
-      />
-      <span className="font-headline text-[10px] text-[var(--color-on-surface-variant)]">v{skill.version}</span>
+      {skill.hub ? (
+        <span className="font-headline text-[10px] uppercase tracking-widest text-white/40 truncate">
+          Via {skill.hub}
+        </span>
+      ) : (
+        <CopyButton
+          value={skill.command}
+          label="Copy command"
+          title={`Copy ${skill.command}`}
+        />
+      )}
+      <span className="font-headline text-[10px] text-[var(--color-on-surface-variant)] flex-shrink-0">v{skill.version}</span>
     </div>
   </article>
 )

@@ -1,7 +1,7 @@
 import { type FC, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { X } from 'lucide-react'
-import { skills } from '../data/skill_data'
+import { activeSkills, skills } from '../data/skill_data'
 import SkillCard from '../components/SkillCard'
 import PageShell from '../layouts/PageShell'
 import Breadcrumbs from '../components/Breadcrumbs'
@@ -29,7 +29,8 @@ const SkillLibraryPage: FC = () => {
       if (!query) return true
       return (
         skill.title.toLowerCase().includes(query) ||
-        skill.description.toLowerCase().includes(query) ||
+        skill.summary.toLowerCase().includes(query) ||
+        skill.triggers.some((phrase) => phrase.toLowerCase().includes(query)) ||
         skill.id.includes(query) ||
         skill.tags.some((tag) => tag.includes(query))
       )
@@ -46,9 +47,12 @@ const SkillLibraryPage: FC = () => {
         title={<>Skill <span className="text-[var(--color-primary)]">Library</span></>}
         description={
           <>
-            Ready-to-use <code className="font-mono text-white/70">SKILL.md</code> files. Copy one into{' '}
-            <code className="font-mono text-white/70">.claude/skills/</code> and your agent picks it up
-            on the next session. Browse by category in the sidebar.
+            A short summary of every skill in the agent-skill plugin. {activeSkills.length} load directly
+            and {skills.length - activeSkills.length} open through a hub.{' '}
+            <Link to="/plugin" className="text-white/80 hover:text-[var(--color-primary)] underline underline-offset-2">
+              Install the plugin
+            </Link>{' '}
+            to get them all.
           </>
         }
       />
