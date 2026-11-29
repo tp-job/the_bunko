@@ -1,11 +1,13 @@
 import type { FC, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import Footer from '../layouts/Footer'
-import { skills } from '../data/skill_data'
+import { activeSkills, hubs, skills, spokesOf } from '../data/skill_data'
+import { installCommands, plugin } from '../data/plugin'
+import CodeBlock from '../components/CodeBlock'
 import { prompts } from '../data/prompts'
 import { ruleSets } from '../data/rules'
 import { tools } from '../data/tools'
-import { ArrowRight, Copy, FolderInput, Search } from 'lucide-react'
+import { ArrowRight, Download, MessageSquare, Store } from 'lucide-react'
 
 const totalRules = ruleSets.reduce(
   (n, set) => n + set.sections.reduce((m, section) => m + section.rules.length, 0),
@@ -18,7 +20,7 @@ const sections = [
     icon: 'bolt',
     title: 'Skills',
     count: skills.length,
-    desc: 'Full SKILL.md files for React, security review, Supabase, deploys, and more — drop straight into .claude/skills/.',
+    desc: 'Summaries of every skill in the agent-skill plugin: what it does, what to say, and what it leaves alone.',
   },
   {
     to: '/prompts',
@@ -44,9 +46,9 @@ const sections = [
 ]
 
 const steps = [
-  { icon: <Search size={18} />, title: 'Browse', desc: 'Filter by category or search across everything from one bar.' },
-  { icon: <Copy size={18} />, title: 'Copy', desc: 'One click puts the real file — not a snippet — on your clipboard.' },
-  { icon: <FolderInput size={18} />, title: 'Paste', desc: 'Drop it into your project. No accounts, no build step, no lock-in.' },
+  { icon: <Store size={18} />, title: 'Add', desc: 'Add the marketplace inside Claude Code with one command.' },
+  { icon: <Download size={18} />, title: 'Install', desc: 'Install the plugin once to get the whole skill set.' },
+  { icon: <MessageSquare size={18} />, title: 'Ask', desc: 'Describe the task in plain words. The matching skill opens.' },
 ]
 
 const totalEntries = skills.length + prompts.length + totalRules + tools.length
@@ -110,6 +112,9 @@ const HomePage: FC = () => (
         </Link>
 
         <div className="hidden md:flex items-center gap-7">
+          <Link to="/plugin" className="text-white/50 hover:text-white transition-colors">
+            <Meta>Plugin</Meta>
+          </Link>
           {sections.map((s) => (
             <Link key={s.to} to={s.to} className="text-white/50 hover:text-white transition-colors">
               <Meta>{s.title}</Meta>
@@ -134,42 +139,40 @@ const HomePage: FC = () => (
     <main className={`mx-auto w-full max-w-6xl pt-16 lg:border-x ${RULE}`}>
       {/* 01 — Index */}
       <section className={`border-b ${RULE}`}>
-        <BandBar index="01" label="Index" readout={`${totalEntries} entries · v1`} />
+        <BandBar index="01" label="Index" readout={`${totalEntries} entries`} />
 
         <div className="grid grid-cols-12">
           {/* Statement — 8 of 12, flush left against the frame's inner edge. */}
           <div className={`col-span-12 lg:col-span-8 px-6 py-14 lg:py-20 lg:border-r ${RULE}`}>
-            <Meta className="text-white/25">N.01 / Library</Meta>
+            <Meta className="text-white/25">N.01 / {plugin.name} plugin</Meta>
 
             <h1
               className="font-headline font-black text-white mt-6 mb-6 tracking-tight leading-[0.96]"
               style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)' }}
             >
-              A skill library
+              {skills.length} agent skills,
               <br />
-              you actually paste
-              <br />
-              <span style={{ color: 'var(--color-primary)' }}>into your project.</span>
+              <span style={{ color: 'var(--color-primary)' }}>one plugin.</span>
             </h1>
 
             <p className="text-white/50 text-base font-light leading-relaxed max-w-xl">
-              Copy-ready SKILL.md files, prompts, and coding rules — no marketplace, no install step, no lock-in.
+              A Claude Code skill library for engineering, design, AI agents and time management. Install it once, then describe your task.
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-10">
               <Link
-                to="/library"
+                to="/plugin"
                 className="font-headline flex items-center justify-center gap-2 px-7 h-13 font-bold uppercase text-sm tracking-[0.05em] transition-colors hover:bg-[var(--color-primary-dim)]"
                 style={{ backgroundColor: 'var(--color-primary)', color: 'var(--color-on-primary)' }}
               >
-                Browse the library
+                Install the plugin
                 <ArrowRight size={16} />
               </Link>
               <Link
-                to="/dashboard"
+                to="/library"
                 className={`font-headline flex items-center justify-center gap-2 px-7 h-13 font-bold uppercase text-sm tracking-[0.05em] text-white border ${RULE} transition-colors hover:border-white/40`}
               >
-                View dashboard
+                Browse the skills
               </Link>
             </div>
           </div>
@@ -182,17 +185,62 @@ const HomePage: FC = () => (
             {sections.map((s, i) => (
               <SpecRow key={s.to} k={`0${i + 1} · ${s.title}`} v={String(s.count).padStart(2, '0')} />
             ))}
-            <SpecRow k="Format" v=".md" />
-            <SpecRow k="Account" v="none" />
-            <SpecRow k="Price" v="0.00" />
+            <SpecRow k="Plugin" v={plugin.name} />
+            <SpecRow k="Load directly" v={String(activeSkills.length)} />
+            <SpecRow k="License" v="MIT" />
             <div className="flex-1 min-h-11" />
           </div>
         </div>
       </section>
 
-      {/* 02 — Readout: four KPI tiles on the same 12-column rhythm. */}
+      {/* 02 — Plugin: the install commands and the four hubs worth remembering. */}
       <section className={`border-b ${RULE}`}>
-        <BandBar index="02" label="Readout" readout="Counts · live from data" />
+        <BandBar index="02" label="Plugin" readout={`${hubs.length} hubs`} />
+        <div className="grid grid-cols-12">
+          <div className={`col-span-12 lg:col-span-5 min-w-0 px-6 py-10 space-y-4 lg:border-r ${RULE}`}>
+            <h2 className="font-headline font-black text-3xl text-white tracking-tight leading-[1.02]">
+              Install inside Claude Code.
+            </h2>
+            {installCommands.map((command, i) => (
+              <CodeBlock key={command} value={command} title={`Step ${i + 1}`} />
+            ))}
+            <Link to="/plugin" className="inline-flex items-center gap-2 text-white/60 hover:text-white transition-colors">
+              <Meta>Full guide</Meta>
+              <ArrowRight size={12} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="col-span-12 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 divide-x divide-y divide-white/10">
+            {hubs.map((hub) => {
+              const count = spokesOf(hub.id).length
+              return (
+                <Link
+                  key={hub.id}
+                  to={`/library/${hub.id}`}
+                  className="flex flex-col px-6 py-7 transition-colors hover:bg-white/[0.03]"
+                >
+                  <span
+                    className="material-symbols-outlined text-[var(--color-primary)]"
+                    style={{ fontSize: '24px' }}
+                    aria-hidden="true"
+                  >
+                    {hub.icon}
+                  </span>
+                  <h3 className="font-headline font-black text-white mt-4">{hub.title}</h3>
+                  <p className="text-white/50 text-sm leading-relaxed mt-2 flex-1">{hub.summary}</p>
+                  <Meta className="text-white/30 mt-5">
+                    {count > 0 ? `Opens ${count} specialists` : 'Standalone'}
+                  </Meta>
+                </Link>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 03 — Readout: four KPI tiles on the same 12-column rhythm. */}
+      <section className={`border-b ${RULE}`}>
+        <BandBar index="03" label="Readout" readout="Counts · live from data" />
         <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-white/10">
           {sections.map((s, i) => (
             <Link
@@ -220,9 +268,9 @@ const HomePage: FC = () => (
         </div>
       </section>
 
-      {/* 03 — Contents */}
+      {/* 04 — Contents */}
       <section className={`border-b ${RULE}`}>
-        <BandBar index="03" label="Contents" readout="04 collections" />
+        <BandBar index="04" label="Contents" readout="04 collections" />
 
         <div className="grid grid-cols-12">
           <div className={`col-span-12 lg:col-span-4 px-6 py-12 lg:border-r ${RULE}`}>
@@ -272,9 +320,9 @@ const HomePage: FC = () => (
         </div>
       </section>
 
-      {/* 04 — Procedure */}
+      {/* 05 — Procedure */}
       <section className={`border-b ${RULE}`} style={{ backgroundColor: 'var(--color-surface-container-low)' }}>
-        <BandBar index="04" label="Procedure" readout="Three steps" />
+        <BandBar index="05" label="Procedure" readout="Three steps" />
         <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10">
           {steps.map((step, i) => (
             <div key={step.title} className="flex flex-col px-6 py-10">
@@ -291,27 +339,27 @@ const HomePage: FC = () => (
         </div>
       </section>
 
-      {/* 05 — Entry */}
+      {/* 06 — Entry */}
       <section>
-        <BandBar index="05" label="Entry" readout="Start here" />
+        <BandBar index="06" label="Entry" readout="Start here" />
         <div className="grid grid-cols-12">
           <div className={`col-span-12 lg:col-span-8 px-6 py-16 lg:border-r ${RULE}`}>
             <h2 className="font-headline font-black text-3xl lg:text-4xl tracking-tight text-white leading-[1.02]">
-              Find what you need.
+              Install once.
               <br />
-              Copy it. Go.
+              Just ask.
             </h2>
           </div>
           <div className="col-span-12 lg:col-span-4 flex flex-col justify-center px-6 py-8 lg:py-0">
             <Link
-              to="/library"
+              to="/plugin"
               className="font-headline flex items-center justify-between gap-2 px-6 h-14 font-bold uppercase text-sm tracking-[0.05em] transition-colors hover:bg-[var(--color-primary-dim)]"
               style={{ backgroundColor: 'var(--color-primary)', color: 'var(--color-on-primary)' }}
             >
-              Browse the library
+              Install the plugin
               <ArrowRight size={18} />
             </Link>
-            <Meta className="text-white/25 mt-4">No sign-up · No paywall · No lock-in</Meta>
+            <Meta className="text-white/25 mt-4">Open source · MIT · No account on this site</Meta>
           </div>
         </div>
       </section>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { SiGithub } from 'react-icons/si'
 
 const links = [
+  { label: 'Plugin', to: '/plugin' },
   { label: 'Skills', to: '/library' },
   { label: 'Prompts', to: '/prompts' },
   { label: 'Rules', to: '/rules' },

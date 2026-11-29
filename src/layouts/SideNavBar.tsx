@@ -33,6 +33,14 @@ const docsToc = [
   { label: 'Deploying this site', to: '/docs#deploying' },
 ]
 
+const pluginToc = [
+  { label: 'Install', to: '/plugin#install' },
+  { label: 'Use', to: '/plugin#use' },
+  { label: 'Update', to: '/plugin#update' },
+  { label: 'Other routes', to: '/plugin#other-routes' },
+  { label: 'Troubleshooting', to: '/plugin#troubleshooting' },
+]
+
 const generalLinks = [
   { label: 'Documentation', to: '/docs', icon: <BookOpen size={16} /> },
   { label: 'Settings', to: '/settings', icon: <Settings size={16} /> },
@@ -138,9 +146,9 @@ const KnownIssuesNav: FC = () => (
   </NavGroup>
 )
 
-const DocsToc: FC = () => (
+const PageToc: FC<{ items: { label: string; to: string }[] }> = ({ items }) => (
   <NavGroup heading="On this page">
-    {docsToc.map((item) => (
+    {items.map((item) => (
       <li key={item.to}>
         <a href={item.to} className={`${navItemClass(false)} block`}>
           {item.label}
@@ -184,7 +192,9 @@ const SideNavBar: FC<SideNavBarProps> = ({ open, onClose }) => {
       case 'known-issues':
         return <KnownIssuesNav />
       case 'docs':
-        return <DocsToc />
+        return <PageToc items={docsToc} />
+      case 'plugin':
+        return <PageToc items={pluginToc} />
       default:
         return <GeneralNav />
     }

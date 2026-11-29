@@ -63,15 +63,12 @@ export function computeMonthlyAdditions(): ChartDataPoint[] {
 }
 
 const categoryColors: Record<string, string> = {
-  Frontend: '#e6fd54',
-  Design: '#f8d4fe',
-  DevOps: '#a6bb04',
-  Workflow: '#583d5f',
-  Docs: '#757575',
-  Security: '#ff8a65',
-  Backend: '#4dd0e1',
-  Data: '#b39ddb',
-  Meta: '#c5e1a5',
+  Hub: '#e6fd54',
+  Core: '#f8d4fe',
+  Design: '#ff8a65',
+  Web: '#4dd0e1',
+  Stack: '#b39ddb',
+  Knowledge: '#a6bb04',
 }
 
 /** Real distribution, derived from the skills actually in the library. */

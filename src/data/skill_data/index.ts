@@ -1,45 +1,39 @@
-import type { Skill } from '../../types/skill'
-import { parseFrontmatter, slugFromPath } from '../../lib/frontmatter'
-import { skillCatalog } from './catalog'
-
-const sources = import.meta.glob('./skills/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-}) as Record<string, string>
+import type { Skill, SkillCategory } from '../../types/skill'
+import { skillCategories } from '../../types/skill'
+import { invokeCommand, plugin } from '../plugin'
+import entries from './agent-skills.json'
 
 /**
- * Every skill is a real SKILL.md on disk. The file is the product — `content`
- * is the untouched source, so copying it yields a working skill definition.
+ * Summaries of every skill in the agent-skill plugin. The full SKILL.md files
+ * stay in that repository — this site describes them and links to the source,
+ * so there is no second copy to drift out of date.
  */
-export const skills: Skill[] = Object.entries(sources)
-  .map(([path, raw]) => {
-    const id = slugFromPath(path)
-    const meta = skillCatalog[id]
-    if (!meta) {
-      throw new Error(`Missing catalog entry for skill "${id}" (${path})`)
-    }
+export const skills: Skill[] = entries.map((entry) => {
+  const category = entry.category as SkillCategory
+  if (!skillCategories.includes(category)) {
+    throw new Error(`Unknown category "${entry.category}" on skill "${entry.id}"`)
+  }
 
-    const { data, body } = parseFrontmatter(raw)
+  // Hubs sit at the repository root; every other skill is filed under its realm folder.
+  const folder = category === 'Hub' ? entry.id : `${category.toLowerCase()}/${entry.id}`
+  const path = `${folder}/SKILL.md`
 
-    return {
-      id,
-      title: meta.title,
-      description: data.description ?? '',
-      category: meta.category,
-      icon: meta.icon,
-      featured: meta.featured,
-      dateAdded: meta.dateAdded,
-      author: meta.author,
-      tags: meta.tags,
-      language: meta.language,
-      version: meta.version,
-      path: `.claude/skills/${id}/SKILL.md`,
-      content: raw.trim(),
-      body,
-    }
-  })
-  .sort((a, b) => b.dateAdded.localeCompare(a.dateAdded))
+  return {
+    ...entry,
+    category,
+    path,
+    sourceUrl: `${plugin.repoUrl}/blob/main/${path}`,
+    // A specialist has no command of its own, so it is reached through its hub's.
+    command: invokeCommand(entry.hub ?? entry.id),
+  }
+})
 
 export const getSkill = (id: string | undefined): Skill | undefined =>
   skills.find((skill) => skill.id === id)
+
+/** Skills the plugin loads directly — everything that is not behind a hub. */
+export const activeSkills = skills.filter((skill) => !skill.hub)
+
+export const hubs = skills.filter((skill) => skill.category === 'Hub')
+
+export const spokesOf = (hubId: string): Skill[] => skills.filter((skill) => skill.hub === hubId)

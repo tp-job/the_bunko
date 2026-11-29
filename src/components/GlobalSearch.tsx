@@ -18,7 +18,7 @@ interface Hit {
 const searchIndex: Hit[] = [
   ...skills.map((s): Hit => ({
     kind: 'Skill', title: s.title, subtitle: s.category, to: `/library/${s.id}`, icon: s.icon,
-    text: `${s.title} ${s.category} ${s.tags.join(' ')} ${s.id}`.toLowerCase(),
+    text: `${s.title} ${s.category} ${s.tags.join(' ')} ${s.id} ${s.summary} ${s.triggers.join(' ')}`.toLowerCase(),
   })),
   ...prompts.map((p): Hit => ({
     kind: 'Prompt', title: p.title, subtitle: p.category, to: `/prompts/${p.slug}`, icon: 'edit_note',
@@ -81,7 +81,7 @@ const GlobalSearch: FC = () => {
   }
 
   return (
-    <div ref={containerRef} className="relative hidden md:flex items-center">
+    <div ref={containerRef} className="relative hidden md:flex lg:hidden xl:flex items-center">
       <Search size={16} className="absolute left-3 text-white/40 pointer-events-none" aria-hidden="true" />
       <label htmlFor="global-search" className="sr-only">Search skills, prompts, and rules</label>
       <input
@@ -102,7 +102,7 @@ const GlobalSearch: FC = () => {
         onKeyDown={(event) => {
           if (event.key === 'Enter' && results[0]) go(results[0].to)
         }}
-        className="flex w-64 rounded-lg border border-[var(--color-outline-variant)]/20 bg-[var(--color-surface-container-high)]/50 pl-9 pr-14 py-2 text-sm text-white placeholder:text-[var(--color-on-surface-variant)]/40 focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)]/50 focus:border-[var(--color-primary)]/50 transition-all"
+        className="flex w-64 xl:w-44 2xl:w-64 rounded-lg border border-[var(--color-outline-variant)]/20 bg-[var(--color-surface-container-high)]/50 pl-9 pr-14 py-2 text-sm text-white placeholder:text-[var(--color-on-surface-variant)]/40 focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)]/50 focus:border-[var(--color-primary)]/50 transition-all"
       />
       {!query && (
         <span className="absolute right-3 text-[10px] font-bold border border-white/20 px-1.5 rounded text-white/30 uppercase pointer-events-none">

@@ -12,9 +12,9 @@ import { ruleSets } from '../data/rules'
 const projectTree = `src/
 ├─ data/
 │  ├─ skill_data/
-│  │  ├─ skills/*.md      # one SKILL.md per skill (frontmatter + body)
-│  │  ├─ catalog.ts       # display metadata: category, icon, tags, version
-│  │  └─ index.ts         # loads the .md files at build time
+│  │  ├─ agent-skills.json  # one summary per skill in the plugin
+│  │  └─ index.ts           # adds source links and commands
+│  ├─ plugin.ts             # install and update commands
 │  ├─ prompt_data/
 │  │  └─ prompts/*.md     # one prompt per file (frontmatter + body)
 │  ├─ rule_data/
@@ -26,26 +26,23 @@ const projectTree = `src/
 ├─ pages/                 # one file per route
 └─ layouts/                # sidebar, top bar, footer`
 
-const newSkillSteps = `# 1. Create the skill file
-touch src/data/skill_data/skills/my-new-skill.md
+const newSkillSteps = `// Add to src/data/skill_data/agent-skills.json
+{
+  "id": "my-new-skill",
+  "title": "My New Skill",
+  "category": "Web",
+  "icon": "bolt",
+  "version": "1.0.0",
+  "dateAdded": "2026-01-31",
+  "tags": ["one", "two"],
+  "summary": "What it does, in one or two sentences.",
+  "triggers": ["what a user would say"],
+  "notFor": "What it leaves to other skills."
+}
 
-# 2. Add frontmatter + body
-cat > src/data/skill_data/skills/my-new-skill.md <<'EOF'
----
-name: my-new-skill
-description: What it does. Use when <trigger 1>, <trigger 2>.
----
-
-# My New Skill
-
-...content...
-EOF
-
-# 3. Add a catalog entry in src/data/skill_data/catalog.ts
-#    (title, category, icon, tags, version, author, dateAdded)
-
-# 4. Restart the dev server — it picks up the new file automatically
-npm run dev`
+// id       folder name in the agent-skill repository
+// category Hub, Core, Design, Web, Stack or Knowledge
+// hub      add only for a specialist: the hub that opens it`
 
 const techStack = [
   { name: 'React 19 + TypeScript', desc: 'Component tree, strict typing throughout' },
@@ -70,9 +67,12 @@ const ProjectDocsPage: FC = () => {
           What The Bunko <span className="text-[var(--color-primary)]">is</span>
         </h1>
         <p className="text-xl text-white/60 font-light leading-relaxed max-w-2xl">
-          A static library of real, copy-ready files — {skills.length} skills, {prompts.length} prompts,
-          and {ruleSets.length} rule sets. Browse it, copy what you need, paste it into your own project.
-          There's no backend, no account, and no marketplace lock-in: every item is plain text you keep.
+          The showcase for the agent-skill plugin: summaries of its {skills.length} skills, plus{' '}
+          {prompts.length} prompts and {ruleSets.length} rule sets you can copy. Skills install through the{' '}
+          <Link to="/plugin" className="text-white/80 underline underline-offset-2 hover:text-primary">
+            plugin guide
+          </Link>
+          . There's no backend and no account on this site.
         </p>
       </header>
 
@@ -94,15 +94,15 @@ const ProjectDocsPage: FC = () => {
             <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
               <h4 className="font-headline font-black text-white mb-2 uppercase tracking-wider text-sm">2. Copy it</h4>
               <p className="text-sm text-white/50 leading-relaxed">
-                Every item has a Copy button that puts the exact file on your clipboard — the same
-                content you'd get from opening the file directly, frontmatter included for skills.
+                Prompts and rules copy as the exact text. Skill pages copy a slash command or an
+                example phrase.
               </p>
             </div>
             <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
               <h4 className="font-headline font-black text-white mb-2 uppercase tracking-wider text-sm">3. Paste it</h4>
               <p className="text-sm text-white/50 leading-relaxed">
-                Skills show their intended path (e.g. <code className="font-mono text-white/70">.claude/skills/security/SKILL.md</code>).
-                A Save/download control is also available if you'd rather write the file directly.
+                Paste skill commands into Claude Code. Each skill page links to its full{' '}
+                <code className="font-mono text-white/70">SKILL.md</code> in the source repository.
               </p>
             </div>
           </div>
@@ -116,9 +116,8 @@ const ProjectDocsPage: FC = () => {
             <span className="h-px flex-1 bg-outline-variant/20" aria-hidden="true" />
           </h2>
           <p className="mb-6 text-white/70 leading-7 font-light">
-            Content is data, not markup. Every skill and prompt is its own markdown file with YAML
-            frontmatter; rules live in a single JSON file. Pages read this at build time and render it —
-            nothing is hand-typed into a component.
+            Content is data, not markup. Skill summaries live in one JSON file, every prompt is its own
+            markdown file, and rules live in a second JSON file. Pages read these at build time.
           </p>
           <CodeBlock value={projectTree} title="src/" />
         </section>
@@ -131,9 +130,9 @@ const ProjectDocsPage: FC = () => {
             <span className="h-px flex-1 bg-outline-variant/20" aria-hidden="true" />
           </h2>
           <p className="mb-6 text-white/70 leading-7 font-light">
-            New content is a markdown file plus one catalog entry — no database, no admin panel.
+            Add one entry to the summary file when the skill set grows — no database, no admin panel.
           </p>
-          <CodeBlock value={newSkillSteps} title="Terminal" filename="my-new-skill.md" />
+          <CodeBlock value={newSkillSteps} title="agent-skills.json" />
         </section>
 
         {/* Tech stack */}

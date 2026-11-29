@@ -1,10 +1,8 @@
 # The Bunko
 
-A browsable library of AI-agent assets — skills, prompts, rules, tools, and known issues — that you copy and paste straight into your own project.
+The showcase site for the [agent-skill](https://github.com/tp-job/agent_skill) Claude Code plugin: a short summary of each skill and a guide to installing and using it. It also hosts prompts, rules, tools, and known issues that you can copy into your own project.
 
-Every entry is a real file on disk, not a snippet in a database. When you click **Copy** on a skill, you get the exact `SKILL.md` an agent runtime would load. When you export a rule set, you get an `AGENTS.md` your team and your agents can both read. No accounts, no API, no lock-in.
-
-**Current contents:** 28 skills · 13 prompts · 25 rules across 3 sets · 80 tools · 2 known issues
+**Current contents:** 37 skill summaries · 13 prompts · 25 rules across 3 sets · 80 tools · 2 known issues
 
 ---
 
@@ -38,9 +36,9 @@ This is the load-bearing idea of the codebase: **content is markdown and JSON on
 ```
 src/data/
 ├── skill_data/
-│   ├── skills/*.md          28 SKILL.md files — the product itself
-│   ├── catalog.ts           presentation metadata, keyed by filename slug
-│   └── index.ts             globs + parses → Skill[]
+│   ├── agent-skills.json    one summary per skill in the agent-skill plugin
+│   └── index.ts             adds source links and commands → Skill[]
+├── plugin.ts                install and update commands
 ├── prompt_data/prompts/*.md 13 prompts — frontmatter + body
 ├── knownIssue_data/
 │   └── known-issues/*.md    self-describing issue write-ups
@@ -51,12 +49,11 @@ src/data/
 
 `src/lib/frontmatter.ts` is a minimal `---` block reader (flat `key: value`, quoted values, `>-` folded blocks). It is deliberately not a full YAML parser — keep frontmatter simple and it stays correct.
 
-### Adding a skill
+### Updating the skills
 
-1. Drop `your-skill.md` into `src/data/skill_data/skills/`. The filename becomes the id.
-2. Add a matching entry to `skillCatalog` in `src/data/skill_data/catalog.ts`.
+The full `SKILL.md` files live in the plugin repository; this site holds summaries only. When a skill is added, renamed, or versioned there, edit its entry in `src/data/skill_data/agent-skills.json`. `id` is the skill folder name, `category` is `Hub`, `Core`, `Design`, `Web`, `Stack`, or `Knowledge`, and `hub` is set only on a specialist. An unknown category fails the app at load.
 
-**The build throws if step 2 is missing** — that's intentional, not a bug. Skills split metadata out into the catalog so the markdown stays a valid, copy-ready skill definition: nothing app-specific gets written into the file a user copies.
+The `.md` files left in `skill_data/skills/` are older copies that nothing loads.
 
 ### Adding a prompt or known issue
 
@@ -119,7 +116,7 @@ CI (`.github/workflows/ci.yml`) runs on every push and PR to `main`: `npm ci` �
 ## Gotchas
 
 - **`npm run build` warns about a >500kB chunk.** Expected at the current size, tracked in `/known-issues`, not a regression to chase.
-- **A skill without a catalog entry fails the build**, not silently. See "Adding a skill".
+- **Skill summaries are maintained by hand.** Nothing syncs them from the plugin repository. See "Updating the skills".
 - **Dev and production differ on CSP.** The header is only applied by Render, so CSP violations don't surface locally.
 - **React Compiler is on** (`babel-plugin-react-compiler`), which slows dev and build. That's the tradeoff, not a misconfiguration.
 

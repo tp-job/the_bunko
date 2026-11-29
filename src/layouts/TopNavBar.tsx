@@ -7,6 +7,7 @@ import { headerNav, sectionFor } from './navConfig'
 
 const pageTitles: Record<string, string> = {
   '/dashboard': 'Dashboard',
+  '/plugin': 'Plugin',
   '/library': 'Skills',
   '/prompts': 'Prompts',
   '/tools': 'Tools',
@@ -34,7 +35,7 @@ const TopNavBar: FC<TopNavBarProps> = ({ onMenuClick }) => {
         boxShadow: '0 20px 40px rgba(0,0,0,0.6)',
       }}
     >
-      <div className="flex items-center gap-8 min-w-0">
+      <div className="flex items-center gap-5 2xl:gap-8 min-w-0">
         {/* Mobile: hamburger + current page title */}
         <div className="flex items-center gap-3 lg:hidden min-w-0">
           <button
@@ -56,10 +57,10 @@ const TopNavBar: FC<TopNavBarProps> = ({ onMenuClick }) => {
           <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--color-primary)' }}>
             <span className="font-headline text-lg font-black" style={{ color: 'var(--color-on-primary)' }}>文</span>
           </div>
-          <span className="font-headline text-lg font-black text-white tracking-tight">The Bunko</span>
+          <span className="hidden xl:inline font-headline text-lg font-black text-white tracking-tight whitespace-nowrap">The Bunko</span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-6">
+        <nav className="hidden lg:flex items-center gap-4 2xl:gap-6">
           {headerNav.map((item) => {
             const isActive = sectionFor(item.to) === activeSection
             return (
@@ -67,7 +68,7 @@ const TopNavBar: FC<TopNavBarProps> = ({ onMenuClick }) => {
                 key={item.to}
                 to={item.to}
                 aria-current={isActive ? 'page' : undefined}
-                className={`text-sm transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)] ${
+                className={`text-sm whitespace-nowrap transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)] ${
                   isActive ? 'text-white font-medium' : 'text-white/50 hover:text-white'
                 }`}
               >
@@ -88,7 +89,7 @@ const TopNavBar: FC<TopNavBarProps> = ({ onMenuClick }) => {
           style={{ backgroundColor: 'white', color: '#111' }}
         >
           <SiGithub size={14} aria-hidden="true" />
-          GitHub
+          <span className="sr-only 2xl:not-sr-only">GitHub</span>
         </a>
         <Link
           to="/help"
