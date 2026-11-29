@@ -1,8 +1,8 @@
 import type { FC } from 'react'
-import { Code2, GitBranch, ShieldCheck } from 'lucide-react'
+import { Code2, Database, GitBranch, ShieldCheck, Workflow } from 'lucide-react'
 import type { RuleSet, RuleSeverity } from '../types/rule'
 
-const iconMap = { Code2, GitBranch, ShieldCheck }
+const iconMap = { Code2, GitBranch, ShieldCheck, Database, Workflow }
 
 interface RuleIconProps {
   name: RuleSet['icon']

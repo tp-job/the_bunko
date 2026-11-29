@@ -34,7 +34,7 @@ const sections = [
     icon: 'gavel',
     title: 'Rules',
     count: totalRules,
-    desc: 'Code, git, and security conventions, exportable as an AGENTS.md your whole team and agents can share.',
+    desc: 'Code, git, security, database, and CI conventions, exportable as an AGENTS.md your whole team and agents can share.',
   },
   {
     to: '/tools',

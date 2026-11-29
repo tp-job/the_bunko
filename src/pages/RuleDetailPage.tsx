@@ -89,7 +89,7 @@ const RuleDetailPage: FC = () => {
       <div className="space-y-16">
         {ruleSet.sections.map((section) => (
           <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`} className="scroll-mt-28">
-            <div className="flex items-center gap-4 mb-3">
+            <div className="flex flex-wrap items-center gap-4 mb-3">
               <h2
                 id={`${section.id}-heading`}
                 className="font-headline text-2xl font-black flex items-center gap-3 text-white uppercase tracking-widest"

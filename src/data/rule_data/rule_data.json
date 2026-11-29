@@ -4,36 +4,130 @@
     "title": "Code Rules",
     "navLabel": "Code Rule",
     "tagline": "Consistency over cleverness",
-    "description": "How we write, name, and structure code inside The Bunko. These rules keep the codebase readable by anyone on the team — human or agent — on the first pass.",
+    "description": "How to name, place, and layer code in a TypeScript project with a React client and a Node server, so anyone on the team, human or agent, finds things on the first pass.",
     "icon": "Code2",
     "accent": "primary",
     "sections": [
       {
         "id": "structure",
         "title": "Structure",
-        "summary": "Where code lives and how modules relate to each other.",
+        "summary": "Where code lives, and one job per file.",
         "rules": [
           {
             "id": "code-colocate",
-            "title": "Colocate by feature, not by file type",
+            "title": "Colocate by feature, with one name on both sides",
             "severity": "required",
-            "description": "A feature owns its page, components, data and types. Only genuinely shared primitives belong in components/ui."
+            "description": "A feature owns its page, components, hooks, data and types, and uses the same folder name on client and server. Move a file to a shared folder only when a second feature uses it.",
+            "example": {
+              "label": "Preferred",
+              "code": "client/features/courses/\nserver/modules/courses/"
+            }
           },
           {
             "id": "code-one-export",
-            "title": "One default export per component file",
+            "title": "One file, one job, one export",
             "severity": "required",
-            "description": "The file name matches the component name. Named exports are reserved for types, hooks and helpers that ship alongside it."
+            "description": "The file name matches what it exports. The exceptions are index.ts (re-exports only, no logic), a types file for one entity, test files, and files of related constants."
+          },
+          {
+            "id": "code-named-exports",
+            "title": "Use named exports",
+            "severity": "required",
+            "description": "No default exports, so import names always match and stay searchable. The one exception is a page file that a lazy-loaded route requires to have a default export."
+          },
+          {
+            "id": "code-small-units",
+            "title": "Split anything with more than one reason to change",
+            "severity": "recommended",
+            "description": "A method longer than about 30 lines, or a class doing unrelated work, gets broken up and composed through the constructor."
+          },
+          {
+            "id": "code-classes",
+            "title": "Put stateful logic in classes",
+            "severity": "recommended",
+            "description": "Logic that holds state or dependencies lives in a class that receives them through its constructor, never through hidden globals. React components stay functions."
           },
           {
             "id": "code-data-driven",
             "title": "Keep content out of JSX",
             "severity": "recommended",
-            "description": "Copy, lists and configuration live in src/data as typed JSON. Pages render data; they do not embed it.",
+            "description": "Copy, lists and configuration live in data files as typed values. Pages render data; they do not embed it."
+          },
+          {
+            "id": "code-swallowed-errors",
+            "title": "Never swallow errors",
+            "severity": "avoid",
+            "description": "An empty catch block hides the problem until it breaks in production. Handle the error or let it travel to the central error handler."
+          }
+        ]
+      },
+      {
+        "id": "naming",
+        "title": "Naming",
+        "summary": "A file name states its role. Identifiers are in English.",
+        "rules": [
+          {
+            "id": "code-file-names",
+            "title": "Name files by their role",
+            "severity": "required",
+            "description": "Feature folders are kebab-case. Components, hooks and API callers follow React conventions; server files carry their layer as a suffix.",
+            "example": {
+              "label": "Patterns",
+              "code": "CourseCard.tsx          component\nCourseList.page.tsx     page\nuseCourseList.ts        hook\ncourses.api.ts          client API caller\ncourses.route.ts        route, controller, service, validator\ncourse.repository.ts    repository, singular model name\nerror-handler.middleware.ts\ncourse.types.ts\ncourseScore.test.ts\napp.constants.ts"
+            }
+          },
+          {
+            "id": "code-identifiers",
+            "title": "Follow one casing per kind of name",
+            "severity": "required",
+            "description": "camelCase for variables and functions, with functions starting with a verb. SCREAMING_SNAKE_CASE for constants. PascalCase for types, with Input and Response suffixes for request and response shapes, and no I prefix."
+          },
+          {
+            "id": "code-endpoints",
+            "title": "Name endpoints with plural nouns",
+            "severity": "required",
+            "description": "Paths are kebab-case plural nouns with no verbs. Database models are singular PascalCase and their fields camelCase.",
             "example": {
               "label": "Preferred",
-              "code": "export const ruleSets: RuleSet[] = ruleData as RuleSet[]\n\n// Page stays declarative\n{ruleSet.sections.map((section) => <Section key={section.id} {...section} />)}"
+              "code": "GET /courses/:courseId/outcomes"
             }
+          }
+        ]
+      },
+      {
+        "id": "layers",
+        "title": "Server layers",
+        "summary": "Every request passes Route, Controller, Service, Repository, in that order, with no skipping.",
+        "rules": [
+          {
+            "id": "code-layer-route",
+            "title": "Routes declare the path and its access",
+            "severity": "required",
+            "description": "A route registers the method and path and declares who may call it: public, authenticated, or a named capability. It contains no logic."
+          },
+          {
+            "id": "code-layer-controller",
+            "title": "Controllers validate, then call one service",
+            "severity": "required",
+            "description": "A controller checks input against a schema, calls one service and shapes the response. It never imports the database client or a repository."
+          },
+          {
+            "id": "code-layer-service",
+            "title": "Services own every business rule",
+            "severity": "required",
+            "description": "A service may use several repositories. It knows nothing about request or reply objects and never calls the database client directly."
+          },
+          {
+            "id": "code-layer-repository",
+            "title": "Only repositories talk to the database",
+            "severity": "required",
+            "description": "A repository turns a request for data into queries and returns raw results. It holds no business rules and shares one database client instance."
+          },
+          {
+            "id": "code-logic-in-handlers",
+            "title": "No business logic in routes or controllers",
+            "severity": "avoid",
+            "description": "A rule placed in a handler is duplicated by the next handler that needs it. Move it into the service."
           }
         ]
       },
@@ -49,13 +143,19 @@
             "description": "If a type is genuinely unknown, use unknown and narrow it. any silently disables every guarantee downstream."
           },
           {
+            "id": "code-type-alias",
+            "title": "Declare types with type, not interface",
+            "severity": "recommended",
+            "description": "One form for every shape keeps declarations consistent across the codebase."
+          },
+          {
             "id": "code-type-imports",
             "title": "Use import type for type-only imports",
             "severity": "required",
             "description": "Keeps the emitted bundle free of imports that exist purely for the type checker.",
             "example": {
               "label": "Preferred",
-              "code": "import type { FC } from 'react'\nimport type { RuleSet } from '../types/rule'"
+              "code": "import type { FC } from 'react'\nimport type { Course } from './course.types'"
             }
           },
           {
@@ -69,8 +169,32 @@
       {
         "id": "react",
         "title": "React & rendering",
-        "summary": "Predictable components, no surprise re-renders.",
+        "summary": "Components display; hooks and services decide.",
         "rules": [
+          {
+            "id": "code-function-components",
+            "title": "Write function components only",
+            "severity": "required",
+            "description": "Business rules do not live in a component. It calls a hook, and the hook calls a service or API client."
+          },
+          {
+            "id": "code-data-fetching",
+            "title": "Fetch through query hooks and the shared API client",
+            "severity": "required",
+            "description": "A query library gives caching, loading and error states, and the shared client attaches credentials and handles errors."
+          },
+          {
+            "id": "code-fetch-in-effect",
+            "title": "Do not fetch data in useEffect",
+            "severity": "avoid",
+            "description": "A useEffect with a raw fetch skips the cache, the error handling and the API client."
+          },
+          {
+            "id": "code-global-state",
+            "title": "Keep global client state small",
+            "severity": "recommended",
+            "description": "Reserve the global store for session state. Server data belongs to the query cache."
+          },
           {
             "id": "code-stable-keys",
             "title": "Keys come from data identity, never the array index",
@@ -82,6 +206,12 @@
             "title": "useEffect is for synchronising with the outside world",
             "severity": "required",
             "description": "Anything derivable from props or state should be computed during render, not stored in an effect."
+          },
+          {
+            "id": "code-design-tokens",
+            "title": "Style with design tokens, not inline styles",
+            "severity": "recommended",
+            "description": "Use utility classes and design-system tokens. An inline style that a class can express drifts from the system."
           },
           {
             "id": "code-semantic-html",
@@ -98,36 +228,42 @@
     "title": "Git Rules",
     "navLabel": "Git Rule",
     "tagline": "A history you can read is a history you can revert",
-    "description": "Branching, commits and review conventions. The goal is a linear, bisectable history where every commit explains itself.",
+    "description": "Branching, commits, pull requests and review for a team on Git Flow. Every change arrives reviewed, and shared history is never rewritten.",
     "icon": "GitBranch",
     "accent": "secondary",
     "sections": [
       {
         "id": "branching",
         "title": "Branching",
-        "summary": "Short-lived branches off main.",
+        "summary": "Work branches start from develop and return to it. main holds released code.",
         "rules": [
           {
             "id": "git-never-main",
-            "title": "Never commit directly to main",
+            "title": "Never commit directly to main or develop",
             "severity": "required",
-            "description": "main is protected and always deployable. All work arrives through a reviewed pull request."
+            "description": "Both are protected. All work arrives through a reviewed pull request."
+          },
+          {
+            "id": "git-from-develop",
+            "title": "Branch from develop and merge back into it",
+            "severity": "required",
+            "description": "main accepts only develop, release and hotfix branches. A release or hotfix merged into main is also merged back into develop."
           },
           {
             "id": "git-branch-naming",
             "title": "Name branches type/short-description",
             "severity": "required",
-            "description": "Use feat/, fix/, chore/, docs/ or refactor/ followed by kebab-case scope.",
+            "description": "Use feature/, fix/, chore/, docs/, ci/, test/, release/ or hotfix/, then lowercase words joined by hyphens. A release branch is named by its version.",
             "example": {
               "label": "Preferred",
-              "code": "feat/rules-menu-page\nfix/sidebar-active-state\nchore/bump-vite"
+              "code": "feature/login-page\nfix/save-button-mobile\nrelease/1.2.0"
             }
           },
           {
             "id": "git-short-lived",
-            "title": "Merge within a few days",
+            "title": "One topic per branch, merged within days",
             "severity": "recommended",
-            "description": "Long-lived branches accumulate conflicts. Split large work into shippable slices behind a flag."
+            "description": "Long-lived branches accumulate conflicts. Split large work into slices that can ship on their own."
           }
         ]
       },
@@ -138,44 +274,121 @@
         "rules": [
           {
             "id": "git-conventional",
-            "title": "Write Conventional Commit subjects",
+            "title": "Write subjects as type: description",
             "severity": "required",
-            "description": "type(scope): imperative summary, no trailing period, under 72 characters.",
+            "description": "Types are feat, fix, docs, refactor, style, test and chore. Say what changed, stay under 72 characters, and leave off the final period.",
             "example": {
               "label": "Preferred",
-              "code": "feat(rules): add rules menu and sub-pages\n\nAdds /rules index plus code, git and security\nsub-pages driven by a typed data module."
+              "code": "fix: save button does nothing on mobile\nchore: update vite to the latest minor"
             }
           },
           {
             "id": "git-atomic",
             "title": "Keep commits atomic",
             "severity": "required",
-            "description": "A commit should build and pass tests on its own so that bisect and revert stay useful."
+            "description": "Unrelated changes go in separate commits, each of which builds on its own, so that bisect and revert stay useful."
+          },
+          {
+            "id": "git-ignore",
+            "title": "Set up .gitignore before the first commit",
+            "severity": "required",
+            "description": "Dependencies, build output, logs, environment files and personal files stay out of the repository.",
+            "example": {
+              "label": "Minimum",
+              "code": "node_modules/\ndist/\n.env\n*.log\n.DS_Store"
+            }
           },
           {
             "id": "git-no-force-push",
             "title": "Never force-push a shared branch",
             "severity": "avoid",
-            "description": "Rewriting published history destroys teammates' work. Rebase only branches nobody else has pulled."
+            "description": "Once a commit is pushed, do not rebase, amend or reset it. Add a new commit, or use revert."
           }
         ]
       },
       {
-        "id": "review",
-        "title": "Review",
-        "summary": "Small pull requests get real review.",
+        "id": "pull-requests",
+        "title": "Pull requests",
+        "summary": "What the author does before and after asking for a merge.",
         "rules": [
           {
-            "id": "git-pr-size",
-            "title": "Aim for under 400 changed lines",
-            "severity": "recommended",
-            "description": "Review quality falls off a cliff beyond that. Stack dependent PRs instead of growing one."
+            "id": "git-pr-ready",
+            "title": "Verify and sync before opening",
+            "severity": "required",
+            "description": "Run the verify command locally, merge the latest develop into your branch, resolve conflicts, and target develop."
           },
           {
             "id": "git-green-ci",
             "title": "CI must be green before merge",
             "severity": "required",
-            "description": "Lint, type-check and build all pass. Never merge with a failing or skipped required check."
+            "description": "Never merge with a failing or skipped required check."
+          },
+          {
+            "id": "git-merge-commits",
+            "title": "Merge with a merge commit",
+            "severity": "required",
+            "description": "Merge commits keep main and develop on one line of history. Delete the branch after the merge."
+          },
+          {
+            "id": "git-squash-rebase",
+            "title": "Do not squash or rebase pull requests",
+            "severity": "avoid",
+            "description": "Both cut the history between branches, so the next pull request hits the same conflicts again. This matters most into main and on back-merges."
+          },
+          {
+            "id": "git-announce",
+            "title": "Tell the team",
+            "severity": "recommended",
+            "description": "Announce a new pull request or a large conflict in the team chat."
+          },
+          {
+            "id": "git-conflict-owner",
+            "title": "Talk to the owner before discarding their code",
+            "severity": "required",
+            "description": "When a conflict touches a teammate's work, decide together which side stays. Never delete it silently."
+          },
+          {
+            "id": "git-pr-size",
+            "title": "Aim for under 400 changed lines",
+            "severity": "recommended",
+            "description": "Review quality falls off a cliff beyond that. Stack dependent pull requests instead of growing one."
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "title": "Code review",
+        "summary": "A second pair of eyes. Let CI check what a machine can.",
+        "rules": [
+          {
+            "id": "git-one-approval",
+            "title": "Get one approval from someone else",
+            "severity": "required",
+            "description": "Authors cannot approve their own pull request."
+          },
+          {
+            "id": "git-review-correctness",
+            "title": "Review for correctness and design",
+            "severity": "required",
+            "description": "Check logic and edge cases, N+1 queries, transactions around atomic work, layer boundaries, input validation, authorisation, and secrets."
+          },
+          {
+            "id": "git-review-tests",
+            "title": "Require tests for success and failure",
+            "severity": "required",
+            "description": "The change is covered on its normal path and on its error and edge cases."
+          },
+          {
+            "id": "git-code-owners",
+            "title": "Sensitive paths need their owner",
+            "severity": "required",
+            "description": "List CI workflows, database schema and migrations, authentication and authorisation code, and production container files in CODEOWNERS."
+          },
+          {
+            "id": "git-urgent-review",
+            "title": "Review urgent fixes too",
+            "severity": "required",
+            "description": "A security fix follows the hotfix flow and is not deployed until another person has reviewed it."
           }
         ]
       }
@@ -186,20 +399,32 @@
     "title": "Security Rules",
     "navLabel": "Security Rule",
     "tagline": "Assume every input is hostile",
-    "description": "Baseline controls for secrets, dependencies, and the browser runtime. These are non-negotiable — a single lapse is enough.",
+    "description": "Baseline controls for secrets, access, data, the network and dependencies. These are non-negotiable — a single lapse is enough.",
     "icon": "ShieldCheck",
     "accent": "error",
     "sections": [
       {
         "id": "secrets",
         "title": "Secrets",
-        "summary": "Nothing sensitive reaches the client bundle.",
+        "summary": "Nothing sensitive reaches the repository or the client bundle.",
         "rules": [
           {
             "id": "sec-no-secrets-in-repo",
             "title": "Never commit credentials",
             "severity": "required",
-            "description": "Keys, tokens and connection strings live in the secret manager. A committed secret is a rotated secret."
+            "description": "Secrets live in environment files or a secret manager, never in code. Commit only an example file with placeholder values, and check the staged diff before each commit."
+          },
+          {
+            "id": "sec-secret-sharing",
+            "title": "Share and separate secrets safely",
+            "severity": "required",
+            "description": "Pass secrets through a password manager, never chat or email. Use different values for development, staging and production."
+          },
+          {
+            "id": "sec-rotate",
+            "title": "Rotate a leaked secret at once",
+            "severity": "required",
+            "description": "Deleting the line or reverting the commit is not enough, because history keeps it. Revoke the value, issue a new one and tell the team."
           },
           {
             "id": "sec-vite-prefix",
@@ -220,31 +445,121 @@
         ]
       },
       {
+        "id": "access",
+        "title": "Authentication & access",
+        "summary": "Knowing who someone is does not settle what they may do.",
+        "rules": [
+          {
+            "id": "sec-declare-access",
+            "title": "Every route declares who may call it",
+            "severity": "required",
+            "description": "Public, authenticated, or a named capability. A server that finds an undeclared route should refuse to start."
+          },
+          {
+            "id": "sec-ownership",
+            "title": "Check ownership, not only role",
+            "severity": "required",
+            "description": "Confirm on the server that this user may act on this record. Never trust an identifier or a role just because the client sent it."
+          },
+          {
+            "id": "sec-hide-resources",
+            "title": "Answer 404 for records the user may not see",
+            "severity": "required",
+            "description": "A 403 confirms that the record exists. Use 403 only when the user may see it but lacks the capability for the action.",
+            "example": {
+              "label": "Preferred",
+              "code": "const course = await courses.findVisibleTo(userId, courseId)\nif (!course) throw new NotFoundError()\nif (!can(userId, 'course:update', course)) throw new ForbiddenError()"
+            }
+          },
+          {
+            "id": "sec-tokens",
+            "title": "Sign tokens with an environment secret and expire them",
+            "severity": "required",
+            "description": "Use a secret of at least 256 bits, short-lived access tokens with refresh tokens, and one middleware that verifies them. Avoid keeping raw tokens in localStorage."
+          },
+          {
+            "id": "sec-passwords",
+            "title": "Hash passwords with a slow algorithm",
+            "severity": "required",
+            "description": "Use argon2, require at least 8 characters, and never log a password or its hash."
+          }
+        ]
+      },
+      {
         "id": "input",
         "title": "Input & output",
-        "summary": "Untrusted data never becomes executable.",
+        "summary": "Untrusted data never becomes executable, and private data never leaves by accident.",
         "rules": [
+          {
+            "id": "sec-validate-boundary",
+            "title": "Validate at every trust boundary",
+            "severity": "required",
+            "description": "The server checks every body, parameter and query against a schema before business logic runs, and the client checks API responses. A TypeScript type is erased at runtime and proves nothing."
+          },
+          {
+            "id": "sec-uploads",
+            "title": "Inspect uploaded files before processing",
+            "severity": "required",
+            "description": "Check the type, size, row limit and the content of every row."
+          },
+          {
+            "id": "sec-raw-sql",
+            "title": "Never build SQL by joining strings",
+            "severity": "avoid",
+            "description": "Use the query builder. If raw SQL is unavoidable, parameterise it."
+          },
           {
             "id": "sec-no-dangerous-html",
             "title": "Avoid dangerouslySetInnerHTML",
             "severity": "avoid",
-            "description": "If rich text is unavoidable, sanitise with a maintained library before it reaches the DOM."
+            "description": "Never use it on user data. If rich text is unavoidable, sanitise with a maintained library before it reaches the DOM."
           },
           {
-            "id": "sec-validate-boundary",
-            "title": "Validate at the trust boundary",
+            "id": "sec-response-fields",
+            "title": "Return only the fields that are needed",
             "severity": "required",
-            "description": "Parse and check API responses with a schema. A TypeScript interface is erased at runtime and proves nothing."
+            "description": "Select fields explicitly so password hashes and other sensitive values never reach a response. No public endpoint exposes personal data."
+          },
+          {
+            "id": "sec-errors-logs",
+            "title": "Keep errors and logs clean",
+            "severity": "required",
+            "description": "Production returns generic errors with no stack traces or queries. Logs hold no passwords, full tokens or personal details, only identifiers."
           },
           {
             "id": "sec-safe-links",
             "title": "External links need rel=\"noopener noreferrer\"",
             "severity": "required",
-            "description": "Without it, target=\"_blank\" hands the opened page a reference to your window.",
+            "description": "Without it, target=\"_blank\" can hand the opened page a reference to your window.",
             "example": {
               "label": "Preferred",
               "code": "<a href={url} target=\"_blank\" rel=\"noopener noreferrer\">Docs</a>"
             }
+          }
+        ]
+      },
+      {
+        "id": "network",
+        "title": "Network",
+        "summary": "Narrow who can call, and how often.",
+        "rules": [
+          {
+            "id": "sec-cors",
+            "title": "Allow only real origins",
+            "severity": "required",
+            "description": "List the actual web origins for each environment. Never use * in production."
+          },
+          {
+            "id": "sec-https",
+            "title": "Serve production over HTTPS only",
+            "severity": "required",
+            "description": "Never downgrade to HTTP."
+          },
+          {
+            "id": "sec-rate-limit",
+            "title": "Rate-limit sensitive endpoints",
+            "severity": "required",
+            "description": "At least sign-in and bulk writes, to blunt brute force and abuse."
           }
         ]
       },
@@ -260,10 +575,220 @@
             "description": "Reproducible installs are the only way to know what actually shipped."
           },
           {
-            "id": "sec-audit",
-            "title": "Triage advisories within one sprint",
+            "id": "sec-new-package",
+            "title": "Check a package before adding it",
             "severity": "recommended",
-            "description": "Run npm audit in CI. Critical and high findings on production dependencies block release."
+            "description": "Look at advisories, download numbers and the last release date. Do not depend on unknown forks or unusual URLs."
+          },
+          {
+            "id": "sec-audit",
+            "title": "Fix high and critical advisories before deploying",
+            "severity": "required",
+            "description": "Run npm audit in CI and let high and critical findings block the release."
+          }
+        ]
+      },
+      {
+        "id": "incidents",
+        "title": "Incidents",
+        "summary": "Speed and honesty first.",
+        "rules": [
+          {
+            "id": "sec-report",
+            "title": "Stop and report immediately",
+            "severity": "required",
+            "description": "Tell the team and the project owner as soon as you find a hole or odd behaviour. Never fix it quietly."
+          },
+          {
+            "id": "sec-record",
+            "title": "Write down what happened",
+            "severity": "recommended",
+            "description": "Record the event, its cause and the fix where the team reviews its work."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "database",
+    "title": "Database Rules",
+    "navLabel": "Database Rule",
+    "tagline": "The schema changes only through migrations",
+    "description": "Schema changes and queries for a PostgreSQL database managed with Prisma. Every environment can be rebuilt from the migration history.",
+    "icon": "Database",
+    "accent": "primary",
+    "sections": [
+      {
+        "id": "migrations",
+        "title": "Migrations",
+        "summary": "The schema file is the source of truth; migrations are its history.",
+        "rules": [
+          {
+            "id": "db-migrate-dev",
+            "title": "Change the schema only through a new migration",
+            "severity": "required",
+            "description": "Create it locally with a snake_case name. Shared and production databases only apply existing migrations.",
+            "example": {
+              "label": "Commands",
+              "code": "npx prisma migrate dev --name add_course_status   # local only\nnpx prisma migrate deploy                         # CI and production"
+            }
+          },
+          {
+            "id": "db-no-push",
+            "title": "Never use prisma db push",
+            "severity": "avoid",
+            "description": "It forces the database to match the schema file and can silently drop hand-written SQL such as checks and triggers. This applies to every environment, including your own."
+          },
+          {
+            "id": "db-immutable",
+            "title": "Never edit or rename an applied migration",
+            "severity": "avoid",
+            "description": "The database records each migration by name. Fix a mistake with a new migration."
+          },
+          {
+            "id": "db-shadow",
+            "title": "Check hand-written SQL against a shadow database",
+            "severity": "required",
+            "description": "Compare the result with prisma migrate diff before applying it to a shared database."
+          },
+          {
+            "id": "db-drift",
+            "title": "Replay migrations in CI",
+            "severity": "recommended",
+            "description": "Apply every migration to an empty database and fail the build if it differs from the schema file."
+          }
+        ]
+      },
+      {
+        "id": "queries",
+        "title": "Queries",
+        "summary": "Ask for what you need, once.",
+        "rules": [
+          {
+            "id": "db-select",
+            "title": "Select only the fields you need",
+            "severity": "required",
+            "description": "Never fetch whole records and pass them straight to the client."
+          },
+          {
+            "id": "db-n-plus-one",
+            "title": "Never query inside a loop",
+            "severity": "avoid",
+            "description": "Load related records in one query to avoid N+1.",
+            "example": {
+              "label": "Preferred",
+              "code": "const courses = await prisma.course.findMany({\n  include: { outcomes: true },\n})"
+            }
+          },
+          {
+            "id": "db-transaction",
+            "title": "Wrap writes that must succeed together in a transaction",
+            "severity": "required",
+            "description": "A partial write is worse than a failed one."
+          },
+          {
+            "id": "db-seed",
+            "title": "Keep seed data out of production",
+            "severity": "required",
+            "description": "The seed script can be run repeatedly and refuses to run when NODE_ENV is production."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "ci",
+    "title": "CI Rules",
+    "navLabel": "CI Rule",
+    "tagline": "The pipeline is the gate, not a suggestion",
+    "description": "Local checks, the pipeline that guards each merge, and the setup that lets a new machine run the project.",
+    "icon": "Workflow",
+    "accent": "secondary",
+    "sections": [
+      {
+        "id": "checks",
+        "title": "Checks",
+        "summary": "Find the failure on your own machine first.",
+        "rules": [
+          {
+            "id": "ci-verify",
+            "title": "Run one verify command before pushing",
+            "severity": "required",
+            "description": "It runs format check, lint, type check, tests and build in that order. Database, end-to-end, container and security jobs may still run only in CI."
+          },
+          {
+            "id": "ci-first-error",
+            "title": "Reproduce a red job locally",
+            "severity": "recommended",
+            "description": "Read the first error in the log, run the same command on your machine, fix it and push."
+          },
+          {
+            "id": "ci-no-rerun",
+            "title": "Do not re-run and hope",
+            "severity": "avoid",
+            "description": "Automatic retries hide flaky tests. Report a flaky test and fix it within 7 days."
+          },
+          {
+            "id": "ci-no-bypass",
+            "title": "Never bypass the gate",
+            "severity": "avoid",
+            "description": "Do not disable the required check or edit branch rules to force a merge."
+          }
+        ]
+      },
+      {
+        "id": "pipeline",
+        "title": "Pipeline",
+        "summary": "Fast, isolated, and with as little power as possible.",
+        "rules": [
+          {
+            "id": "ci-one-gate",
+            "title": "Run jobs in parallel behind one required gate",
+            "severity": "recommended",
+            "description": "Branch protection depends on a single check that collects every result."
+          },
+          {
+            "id": "ci-hermetic",
+            "title": "Keep tests away from real databases",
+            "severity": "required",
+            "description": "Use a temporary database that is destroyed with the job."
+          },
+          {
+            "id": "ci-least-privilege",
+            "title": "Give each job the least permission it needs",
+            "severity": "required",
+            "description": "Start from no permissions and add them per job. Code from a fork never receives secrets."
+          },
+          {
+            "id": "ci-nightly",
+            "title": "Move slow and time-sensitive checks to a nightly run",
+            "severity": "recommended",
+            "description": "Full-history secret scans, deeper code scanning, image scans and mutation tests fit here, with an issue opened on failure."
+          }
+        ]
+      },
+      {
+        "id": "setup",
+        "title": "Setup",
+        "summary": "A new machine runs the project the same way as every other.",
+        "rules": [
+          {
+            "id": "ci-one-runtime",
+            "title": "Pin one runtime version",
+            "severity": "required",
+            "description": "Declare it in .nvmrc and engines, and make CI read the same file. When a document disagrees with the code, trust the code and fix the document."
+          },
+          {
+            "id": "ci-setup-command",
+            "title": "Provide a repeatable setup command",
+            "severity": "recommended",
+            "description": "It creates missing environment files without overwriting existing ones, installs dependencies and generates what the build needs."
+          },
+          {
+            "id": "ci-fail-fast",
+            "title": "Validate configuration at startup",
+            "severity": "required",
+            "description": "A server with a missing or weak required variable stops immediately with a clear message."
           }
         ]
       }

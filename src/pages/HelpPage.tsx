@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     q: 'How is the library organized?',
-    a: 'Skills are grouped as in the source repository: Hub, Core, Design, Web, Stack, and Knowledge. Prompts are grouped by task (Review, Refactor, Debugging, and so on). Rules are grouped into sets — Code, Git, and Security — each broken into sections.',
+    a: 'Skills are grouped as in the source repository: Hub, Core, Design, Web, Stack, and Knowledge. Prompts are grouped by task (Review, Refactor, Debugging, and so on). Rules are grouped into sets — Code, Git, Security, Database, and CI — each broken into sections.',
   },
   {
     q: 'Do I need an account?',

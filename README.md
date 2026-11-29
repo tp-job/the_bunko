@@ -2,7 +2,7 @@
 
 The showcase site for the [agent-skill](https://github.com/tp-job/agent_skill) Claude Code plugin: a short summary of each skill and a guide to installing and using it. It also hosts prompts, rules, tools, and known issues that you can copy into your own project.
 
-**Current contents:** 37 skill summaries · 13 prompts · 25 rules across 3 sets · 80 tools · 2 known issues
+**Current contents:** 37 skill summaries · 13 prompts · 92 rules across 5 sets · 80 tools · 2 known issues
 
 ---
 
@@ -42,7 +42,7 @@ src/data/
 ├── prompt_data/prompts/*.md 13 prompts — frontmatter + body
 ├── knownIssue_data/
 │   └── known-issues/*.md    self-describing issue write-ups
-├── rule_data/rule_data.json 3 rule sets (code, git, security)
+├── rule_data/rule_data.json 5 rule sets (code, git, security, database, ci)
 ├── tools/tools.json         80 curated external links
 └── dashboardStats.ts        stats computed from the above — nothing fabricated
 ```
@@ -76,7 +76,7 @@ For prompts, the **body** is what gets copied — paste-ready text with no metad
 
 ### Adding a rule
 
-Edit `src/data/rule_data/rule_data.json`. Rules are structured (not markdown) because `src/lib/ruleMarkdown.ts` renders them into an exportable `AGENTS.md`. Each rule carries a severity — `required` (blocks merge), `recommended` (deviate only with a stated reason), or `avoid` (has caused real incidents).
+Edit `src/data/rule_data/rule_data.json`. Rules are structured (not markdown) because `src/lib/ruleMarkdown.ts` renders them into an exportable `AGENTS.md`. Each rule carries a severity — `required` (blocks merge), `recommended` (deviate only with a stated reason), or `avoid` (rejected in review).
 
 ---
 
@@ -124,4 +124,4 @@ CI (`.github/workflows/ci.yml`) runs on every push and PR to `main`: `npm ci` �
 
 ## Conventions
 
-The project's own rules are the ones it publishes — read them at `/rules` in the running app, or export them as `AGENTS.md`. Highlights that matter for contributions: comments explain *why*, not *what*; content files stay valid standalone artifacts; the dashboard shows real computed numbers only, never invented metrics.
+The published rules at `/rules` (also exportable as `AGENTS.md`) are team standards for client-and-server projects; this repository does not follow all of them yet (it uses default exports and merges into `main` without a `develop` branch). Highlights that matter for contributions: comments explain *why*, not *what*; content files stay valid standalone artifacts; the dashboard shows real computed numbers only, never invented metrics.

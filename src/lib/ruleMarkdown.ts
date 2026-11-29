@@ -8,7 +8,7 @@ const severityLabel: Record<RuleSeverity, string> = {
 
 const HOW_TO_READ = `**REQUIRED** rules are enforced in review and CI — a change that breaks one does
 not merge. **RECOMMENDED** rules are the default you deviate from only with a
-stated reason. **AVOID** marks patterns that have caused real incidents.`
+stated reason. **AVOID** marks patterns that review rejects.`
 
 function ruleToMarkdown(rule: Rule): string {
   const lines = [`- **${rule.title}** \`${severityLabel[rule.severity]}\``, `  ${rule.description}`]

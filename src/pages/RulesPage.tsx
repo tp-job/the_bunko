@@ -24,7 +24,7 @@ const RulesPage: FC = () => {
         badge="Governance"
         meta={`${totalRules} Active Rules`}
         title={<>Engineering <span className="text-[var(--color-primary)]">Rules</span></>}
-        description="The standards every contributor and agent operates under. Three rule sets, one shared expectation: decisions are written down before they are argued about."
+        description={`The standards every contributor and agent operates under. ${ruleSets.length} rule sets, one shared expectation: decisions are written down before they are argued about.`}
         actions={
           <>
             <CopyButton
@@ -52,7 +52,7 @@ const RulesPage: FC = () => {
           <span className="h-px flex-1 bg-outline-variant/20" aria-hidden="true" />
         </h2>
 
-        <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 list-none p-0">
+        <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 list-none p-0">
           {ruleSets.map((set) => {
             const count = set.sections.reduce((n, section) => n + section.rules.length, 0)
             return (
@@ -114,8 +114,7 @@ const RulesPage: FC = () => {
               <strong className="text-white font-semibold">Required</strong> rules are enforced in review and CI —
               a change that breaks one does not merge. <strong className="text-white font-semibold">Recommended</strong> rules
               are the default you deviate from only with a stated reason.
-              <strong className="text-white font-semibold"> Avoid</strong> marks patterns that have caused real
-              incidents here.
+              <strong className="text-white font-semibold"> Avoid</strong> marks patterns that review rejects.
             </p>
           </div>
         </div>
