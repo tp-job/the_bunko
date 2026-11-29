@@ -28,7 +28,7 @@ export interface RuleSet {
   tagline: string
   description: string
   /** lucide-react icon name, resolved in the UI layer. */
-  icon: 'Code2' | 'GitBranch' | 'ShieldCheck'
+  icon: 'Code2' | 'GitBranch' | 'ShieldCheck' | 'Database' | 'Workflow'
   accent: 'primary' | 'secondary' | 'error'
   sections: RuleSection[]
 }
